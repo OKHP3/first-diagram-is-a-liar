@@ -19,6 +19,8 @@ visible before its polish becomes a substitute for understanding.
 
 **Publication status:** the Final Cut was published to LinkedIn and OverKill Hill on September 29, 2026, in that order. One LinkedIn comment was published and memorialized on the website. The [publication record](docs/final-publication/publication-record.md) records the exact destinations and deployment evidence. This repository supplies the aligned reading edition and interactive guide through its own Pages workflow. The [Diagram Truth project home](https://overkillhill.com/projects/diagram-truth/) connects both forms.
 
+**Maintenance status:** the publication is finished and keeps this address. The tools that it describes are maintained in their own repositories: [Mermaid Theme Builder](https://github.com/OKHP3/mermaid-theme-builder) for how diagrams look, [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn) for process diagrams and the skills that capture a process, and [Skillz](https://github.com/OKHP3/skillz) for the skill catalog. Skill folders in this repository are working copies.
+
 ## What the Final Cut brings together
 
 1. **ROY, Return on Your Words:** useful understanding relative to the effort of creating, reviewing, using, and maintaining an explanation.
