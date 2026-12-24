@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process";
 
-if (process.platform !== "linux") {
-  console.log("Workflow lint runs on the pinned Linux CI runner; skipped on this platform.");
-  process.exit(0);
+if (process.platform === "win32") {
+  console.error("Unsupported workflow lint platform: Windows (the pinned checker requires a Unix shell).");
+  process.exit(1);
 }
 
 const result = spawnSync("bash", ["scripts/check-workflows.sh"], { stdio: "inherit" });

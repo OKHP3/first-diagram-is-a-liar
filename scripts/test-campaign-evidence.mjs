@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
-import { lstat, readFile } from "node:fs/promises";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { lstat, readFile, realpath } from "node:fs/promises";
+import { dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
@@ -15,18 +15,20 @@ const categories = new Map([
   ["blocked", 1],
 ]);
 
+function isWithinDirectory(directory, path) {
+  const relativePath = relative(directory, path);
+  return (
+    relativePath !== ".." &&
+    !relativePath.startsWith(`..${sep}`) &&
+    !isAbsolute(relativePath)
+  );
+}
+
 function resolveFixturePath(path) {
   const fixturePath = resolve(fixtureDirectory, path);
-  const relativePath = relative(fixtureDirectory, fixturePath);
-  if (
-    relativePath === "" ||
-    relativePath === ".." ||
-    relativePath.startsWith(`..${process.platform === "win32" ? "\\" : "/"}`) ||
-    isAbsolute(relativePath)
-  ) {
-    return null;
-  }
-  return fixturePath;
+  return fixturePath !== fixtureDirectory && isWithinDirectory(fixtureDirectory, fixturePath)
+    ? fixturePath
+    : null;
 }
 
 async function readManifest() {
@@ -43,6 +45,7 @@ async function readManifest() {
   }
 
   const fixturePaths = new Set();
+  const fixtureLabels = new Set();
   const fixtures = [];
   for (const [category, expectedExitCode] of categories) {
     for (const fixture of manifest[category]) {
@@ -57,12 +60,17 @@ async function readManifest() {
         !fixturePath ||
         typeof fixture.label !== "string" ||
         fixture.label.trim() === "" ||
-        fixturePaths.has(fixturePath)
+        // Keep failure labels on one printable line: C0/C1 controls include
+        // terminal escape sequences, and Unicode separators also break lines.
+        /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/u.test(fixture.label) ||
+        fixturePaths.has(fixturePath) ||
+        fixtureLabels.has(fixture.label)
       ) {
         throw new Error("manifest entries are malformed or duplicated");
       }
 
       fixturePaths.add(fixturePath);
+      fixtureLabels.add(fixture.label);
       fixtures.push({ ...fixture, fixturePath, expectedExitCode });
     }
   }
@@ -72,8 +80,16 @@ async function readManifest() {
 
 async function findMissingFixtures(fixtures) {
   const missing = [];
+  const realFixtureDirectory = await realpath(fixtureDirectory);
   for (const fixture of fixtures) {
     try {
+      // lstat only checks the final entry; resolve linked parents before any
+      // fixture contents are read or child checks are started.
+      const realParent = await realpath(dirname(fixture.fixturePath));
+      if (!isWithinDirectory(realFixtureDirectory, realParent)) {
+        missing.push(fixture.label);
+        continue;
+      }
       const fixtureStat = await lstat(fixture.fixturePath);
       if (!fixtureStat.isFile()) {
         missing.push(fixture.label);
@@ -91,6 +107,11 @@ async function runFixture(fixture) {
     .split(/\r?\n/u)
     .map((line) => line.trim())
     .filter(Boolean);
+  // A CSV column name may also appear in the filename or reason; its sample
+  // values must not. The header itself is not a fixture value.
+  if (extname(fixture.fixturePath).toLowerCase() === ".csv") contentLines.shift();
+  const placeholderValues = source.match(/\bfixture-(?:contact|network|coordinate)-\d+\b/gu) ?? [];
+  const privateContent = [...contentLines, ...placeholderValues];
 
   try {
     const { stdout, stderr } = await execFileAsync(
@@ -100,7 +121,7 @@ async function runFixture(fixture) {
     );
     return {
       exitCode: 0,
-      leakedContent: contentLines.some((line) =>
+      leakedContent: privateContent.some((line) =>
         `${stdout}${stderr}`.includes(line),
       ),
     };
@@ -108,7 +129,7 @@ async function runFixture(fixture) {
     const output = `${error?.stdout ?? ""}${error?.stderr ?? ""}`;
     return {
       exitCode: typeof error?.code === "number" ? error.code : null,
-      leakedContent: contentLines.some((line) => output.includes(line)),
+      leakedContent: privateContent.some((line) => output.includes(line)),
     };
   }
 }

@@ -207,10 +207,19 @@ async function run() {
     assert(archiveRendererSource.includes('securityLevel: "strict"') && archiveRendererSource.includes('startOnLoad: false'),
       "the archived renderer should use strict, explicit Mermaid configuration");
     assert(archiveRendererSource.includes("await mermaid.run({ nodes: blocks })") &&
-      archiveRendererSource.includes("catch (error)") && archiveRendererSource.includes("cards.forEach((card) => showFallback(card, error))"),
-    "archive parser, import, and render failures should flow to the static fallback");
+      archiveRendererSource.includes('showFallback(card, "import")') &&
+      archiveRendererSource.includes('showFallback(card, "render")') &&
+      archiveRendererSource.includes('status.dataset.failureStage = "import-pending"') &&
+      archiveRendererSource.includes('status.dataset.failureStage = "render-pending"') &&
+      archiveRendererSource.includes("Mermaid import/CDN unavailable") &&
+      archiveRendererSource.includes("Mermaid render failed"),
+    "archive import/CDN availability and render failures should be identified separately before using the static fallback");
     assert(archiveRendererSource.includes('block.setAttribute("aria-hidden", "true")'),
       "the archive fallback should hide a failed live-render block from assistive technology");
+    assert(archiveRendererSource.includes('svg.setAttribute("role", "img")') &&
+      archiveRendererSource.includes('svg.setAttribute("aria-label", accessibleName)') &&
+      archiveRendererSource.includes('svg.setAttribute("aria-roledescription", "diagram")'),
+    "live Mermaid SVGs should expose a named diagram role to assistive technology");
     assert((archivePageSource.match(/class="diagram-fallback"/g) ?? []).length >= 3 &&
       archivePageSource.includes("data-copy-diagram") && archivePageSource.includes("Download source"),
       "featured archive diagrams should retain static fallback, source, and copy affordances");

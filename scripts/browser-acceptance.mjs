@@ -160,6 +160,13 @@ function assert(condition, scope, message) {
   if (!condition) throw new Error(`Acceptance failure [${scope}]: ${message}`);
 }
 
+function archiveLiveRenderDiagnosis(failureStages) {
+  const stages = new Set(failureStages);
+  if (stages.has("import") || stages.has("import-pending")) return "Mermaid import/CDN availability";
+  if (stages.has("render") || stages.has("render-pending")) return "Mermaid live rendering";
+  return "all-featured-diagrams-rendered prerequisite";
+}
+
 async function waitFor(client, expression, scope, timeoutMs = 5_000) {
   const deadline = Date.now() + timeoutMs;
   let lastError;
@@ -279,6 +286,17 @@ async function runAcceptance() {
   let browserOutput = "";
   let appUrl;
   const passed = [];
+
+  assert(
+    archiveLiveRenderDiagnosis(["import-pending"]) === "Mermaid import/CDN availability"
+      && archiveLiveRenderDiagnosis(["import"]) === "Mermaid import/CDN availability"
+      && archiveLiveRenderDiagnosis(["render-pending"]) === "Mermaid live rendering"
+      && archiveLiveRenderDiagnosis(["render"]) === "Mermaid live rendering"
+      && archiveLiveRenderDiagnosis([]) === "all-featured-diagrams-rendered prerequisite",
+    "archive live-render failure classification",
+    "import availability and rendering failures were not kept distinct",
+  );
+  passed.push("archive Mermaid import/CDN versus render failure diagnosis");
 
   try {
     const existingAppUrl = "http://127.0.0.1:5000/";
@@ -570,6 +588,20 @@ async function runAcceptance() {
     assert(completedRailFocused, "step 5 keyboard focus", "Tab navigation did not focus the completed step 5 rail button");
     await pressKey(client, " ", "Space", 32, "step 5 keyboard activation");
     await waitFor(client, 'document.querySelector(".section-intro h2")?.textContent.includes("Ship the proof")', "step 5 keyboard activation");
+    await waitFor(client, 'document.activeElement === document.querySelector("#main-content")', "step 5 keyboard focus transfer");
+    const openedLesson = await client.evaluate(`(() => {
+      const main = document.querySelector("#main-content");
+      return {
+        currentStep: document.querySelector('.rail-step[aria-current="step"]')?.dataset.step,
+        heading: main?.querySelector(".section-intro h2")?.textContent.trim(),
+        focusInMain: document.activeElement === main,
+        focusOnRail: document.activeElement?.matches(".rail-step") === true,
+      };
+    })()`, "step 5 keyboard focus destination");
+    assert(openedLesson.currentStep === "5" && openedLesson.heading === "Ship the proof someone else can use.",
+      "step 5 keyboard lesson destination", `keyboard activation did not open the matching lesson: ${JSON.stringify(openedLesson)}`);
+    assert(openedLesson.focusInMain && !openedLesson.focusOnRail,
+      "step 5 keyboard focus destination", "focus did not move to the opened lesson's main content or remained on the rail");
     const persisted = await client.evaluate(`(() => ({
       checked: document.querySelectorAll(".check-row input:checked").length,
       status: document.querySelector(".checklist-panel .panel-kicker")?.textContent.trim(),
@@ -582,12 +614,28 @@ async function runAcceptance() {
     assert(persisted.defaultHandoffMode === true, "step 5 handoff mode default after reload", "redacted mode must remain the default after reload");
     assert(persisted.railComplete && persisted.railNumber === "✓", "step 5 rail completion after reload", "completed step 5 rail control lost its completion state after a full reload");
     passed.push("completed rail keyboard activation after reload");
+    passed.push("keyboard rail navigation moves focus into the opened lesson");
     passed.push("checklist and rail reload persistence");
 
     await client.evaluate('location.hash = "#step-3"', "deep-link setup");
     await waitFor(client, 'document.querySelector(\'.rail-step[aria-current="step"]\')?.textContent.includes("Draw the truth")', "deep-link navigation");
+    await waitFor(client, 'document.activeElement === document.querySelector("#main-content")', "deep-link focus transfer before history test");
+    await client.evaluate('document.querySelector(".revision-tabs button:last-child")?.focus()', "browser back lesson control focus setup");
+    await pressKey(client, " ", "Space", 32, "browser back lesson control interaction");
+    const backStartingFocus = await client.evaluate(`(() => {
+      const control = document.querySelector(".revision-tabs button:last-child");
+      return Boolean(control && document.activeElement === control && control.getAttribute("aria-selected") === "true");
+    })()`, "browser back lesson control focus");
+    assert(backStartingFocus, "browser back lesson control focus", "history test must start on the activated V2 lesson control, not on main content");
     await client.evaluate('history.back()', "browser back navigation");
     await waitFor(client, 'document.querySelector(\'.rail-step[aria-current="step"]\')?.textContent.includes("Ship the proof")', "browser back navigation");
+    await waitFor(client, `(() => {
+      const main = document.querySelector("#main-content");
+      return Boolean(main && document.activeElement === main
+        && main.querySelector(".section-intro h2")?.textContent.trim() === "Ship the proof someone else can use."
+        && document.querySelector('.rail-step[aria-current="step"]')?.dataset.step === "5"
+        && location.hash === "#step-5");
+    })()`, "browser back opened lesson focus");
     const backCompletion = await client.evaluate(`(() => {
       const stepFiveRail = document.querySelector('.rail-step[data-step="5"]');
       return {
@@ -600,8 +648,22 @@ async function runAcceptance() {
     assert(backCompletion.checked === 5, "step 5 completion after browser back", `expected five checked items after returning, found ${backCompletion.checked}`);
     assert(backCompletion.status === "SHIP CHECK / 5 OF 5", "step 5 completion after browser back", `unexpected checklist status after returning: ${backCompletion.status}`);
     assert(backCompletion.railComplete && backCompletion.railNumber === "✓", "step 5 rail completion after browser back", "completed step 5 rail control lost its completion state after returning");
+    await client.evaluate('document.querySelector(\'input[name="handoff-mode"][value="redacted"]\')?.focus()', "browser forward lesson control focus setup");
+    await pressKey(client, " ", "Space", 32, "browser forward lesson control interaction");
+    const forwardStartingFocus = await client.evaluate(`(() => {
+      const control = document.querySelector('input[name="handoff-mode"][value="redacted"]');
+      return Boolean(control && document.activeElement === control && control.checked);
+    })()`, "browser forward lesson control focus");
+    assert(forwardStartingFocus, "browser forward lesson control focus", "history test must start on the activated redacted lesson control, not on main content");
     await client.evaluate('history.forward()', "browser forward navigation");
     await waitFor(client, 'document.querySelector(\'.rail-step[aria-current="step"]\')?.textContent.includes("Draw the truth")', "browser forward navigation");
+    await waitFor(client, `(() => {
+      const main = document.querySelector("#main-content");
+      return Boolean(main && document.activeElement === main
+        && main.querySelector(".section-intro h2")?.textContent.includes("Draw the truth")
+        && document.querySelector('.rail-step[aria-current="step"]')?.dataset.step === "3"
+        && location.hash === "#step-3");
+    })()`, "browser forward opened lesson focus");
     const forwardRailCompletion = await client.evaluate(`(() => {
       const stepFiveRail = document.querySelector('.rail-step[data-step="5"]');
       return {
@@ -613,6 +675,54 @@ async function runAcceptance() {
     await client.evaluate('history.back()', "browser back restoration");
     await waitFor(client, 'document.querySelector(\'.rail-step[aria-current="step"]\')?.textContent.includes("Ship the proof")', "browser back restoration");
     passed.push("completion state survives browser back and forward navigation");
+    passed.push("browser back and forward move focus from lesson controls into the opened lesson");
+
+    await waitFor(client, `(() => {
+      const saved = localStorage.getItem(${JSON.stringify(sessionStorageKey)});
+      if (!saved) return false;
+      const session = JSON.parse(saved);
+      return session.activeStep === 4 && Object.keys(session.checklist).length === 5
+        && Object.values(session.checklist).every((checked) => checked === true);
+    })()`, "completed checklist saved before cancelled reset");
+    const savedBeforeCancel = await client.evaluate(`localStorage.getItem(${JSON.stringify(sessionStorageKey)})`, "completed session before cancelled reset");
+    await client.evaluate(`(() => {
+      window.__resetConfirmCalls = [];
+      window.confirm = (message) => { window.__resetConfirmCalls.push(message); return false; };
+    })()`, "cancel reset confirmation setup");
+    await click(client, ".session-status button", "cancel reset of completed session");
+    await client.evaluate("new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))", "cancelled reset render settled");
+    const cancelledReset = await client.evaluate(`(() => {
+      const stepFiveRail = document.querySelector('.rail-step[data-step="5"]');
+      const saved = localStorage.getItem(${JSON.stringify(sessionStorageKey)});
+      return {
+        confirmations: window.__resetConfirmCalls,
+        saved,
+        activeStep: document.querySelector('.rail-step[aria-current="step"]')?.dataset.step,
+        hash: location.hash,
+        checked: document.querySelectorAll(".check-row input:checked").length,
+        unchecked: document.querySelectorAll(".check-row input:not(:checked)").length,
+        status: document.querySelector(".checklist-panel .panel-kicker")?.textContent.trim(),
+        railComplete: stepFiveRail?.classList.contains("is-complete"),
+        railNumber: stepFiveRail?.querySelector(".rail-step-number")?.textContent.trim(),
+        resetMessage: document.querySelector(".reset-message")?.textContent,
+      };
+    })()`, "cancelled reset state");
+    assert(cancelledReset.confirmations.length === 1 && cancelledReset.confirmations[0]?.startsWith("Reset this local learning session?"), "cancelled reset confirmation", "reset did not request confirmation once");
+    assert(cancelledReset.saved === savedBeforeCancel, "cancelled reset persistence", "declining reset changed the saved session");
+    assert(cancelledReset.activeStep === "5" && cancelledReset.hash === "#step-5", "cancelled reset navigation", "declining reset moved the learner away from step 5");
+    assert(cancelledReset.checked === 5 && cancelledReset.unchecked === 0 && cancelledReset.status === "SHIP CHECK / 5 OF 5", "cancelled reset checklist", "declining reset changed the completed checklist");
+    assert(cancelledReset.railComplete && cancelledReset.railNumber === "✓", "cancelled reset rail", "declining reset removed the step 5 completion checkmark");
+    assert(!cancelledReset.resetMessage, "cancelled reset feedback", "declining reset displayed the session-reset message");
+    await reloadTutorial(client);
+    await waitFor(client, 'document.querySelector(\'.rail-step[aria-current="step"]\')?.dataset.step === "5" && document.querySelectorAll(".check-row input:checked").length === 5', "cancelled reset reload");
+    const cancelledResetReload = await client.evaluate(`(() => ({
+      unchecked: document.querySelectorAll(".check-row input:not(:checked)").length,
+      status: document.querySelector(".checklist-panel .panel-kicker")?.textContent.trim(),
+      railComplete: document.querySelector('.rail-step[data-step="5"]')?.classList.contains("is-complete"),
+      railNumber: document.querySelector('.rail-step[data-step="5"] .rail-step-number')?.textContent.trim(),
+    }))()`, "cancelled reset reload state");
+    assert(cancelledResetReload.unchecked === 0 && cancelledResetReload.status === "SHIP CHECK / 5 OF 5" && cancelledResetReload.railComplete && cancelledResetReload.railNumber === "✓", "cancelled reset reload state", "completed checklist or rail checkmark was lost after reload");
+    passed.push("declining reset keeps completed checklist and rail state");
 
     await client.evaluate("window.confirm = () => true", "reset session confirmation setup");
     await click(client, ".session-status button", "reset completed session");
@@ -697,6 +807,7 @@ async function runAcceptance() {
           alt: fallback?.alt ?? "",
           expectedAlt: expected[id] ?? "",
           status: card.querySelector("[data-diagram-status]")?.textContent.trim() ?? "",
+          failureStage: card.querySelector("[data-diagram-status]")?.dataset.failureStage ?? "",
           fallbackVisible: fallback instanceof HTMLImageElement && !fallback.hidden,
           liveBlockHidden: card.querySelector(".mermaid")?.getAttribute("aria-hidden") === "true",
           fallbackClass: card.querySelector(".mermaid")?.classList.contains("mermaid--fallback") ?? false,
@@ -713,6 +824,7 @@ async function runAcceptance() {
       assert(diagram.imageLoaded, `archive ${diagram.id} static image`, "static fallback image did not load");
       assert(diagram.alt === diagram.expectedAlt && diagram.alt.length > 0, `archive ${diagram.id} alt text`, "static fallback image lost its readable alt text");
       assert(diagram.status === "Live render unavailable — static fallback shown", `archive ${diagram.id} failure status`, `unexpected fallback status: ${diagram.status}`);
+      assert(diagram.failureStage === "import", `archive ${diagram.id} blocked-import diagnosis`, `expected import-stage fallback, got ${diagram.failureStage || "no stage"}`);
       assert(diagram.fallbackVisible && diagram.liveBlockHidden && diagram.fallbackClass, `archive ${diagram.id} fallback visibility`, "failed live-render block was not hidden while the static image remained available");
       assert(diagram.hasViewFallback && diagram.hasSourceDownload && diagram.hasCopyControl && diagram.hasSvgDownload && diagram.hasSourceDisclosure,
         `archive ${diagram.id} source controls`, "one or more fallback, source, copy, SVG, or source-disclosure controls are missing");
@@ -745,39 +857,113 @@ async function runAcceptance() {
     await client.evaluate(`Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined })`, "archive keyboard clipboard fallback setup");
     const archiveKeyboardFocusOrder = [];
     for (const [index, expected] of archiveFallback.entries()) {
+      const sourceFocusStart = await client.evaluate(`(() => {
+        const card = [...document.querySelectorAll("[data-diagram-id]")][${index}];
+        const source = card?.querySelector("details.diagram-source summary");
+        const svgDownload = [...(card?.querySelectorAll(".diagram-actions a") ?? [])]
+          .find((link) => link.textContent.includes("Download SVG"));
+        if (!card || !source || !svgDownload) throw new Error("archive source control or preceding SVG link missing");
+        const style = getComputedStyle(source);
+        const sourceOutlineBefore = {
+          width: style.outlineWidth,
+          style: style.outlineStyle,
+          color: style.outlineColor,
+          offset: style.outlineOffset,
+        };
+        svgDownload.focus();
+        return {
+          id: card.dataset.diagramId,
+          precedingControlFocused: document.activeElement === svgDownload,
+          sourceOutlineBefore,
+        };
+      })()`, `archive ${expected.id} source control keyboard focus setup`);
+      assert(sourceFocusStart.id === expected.id && sourceFocusStart.precedingControlFocused,
+        `archive ${expected.id} source control keyboard focus setup`, "could not focus the control immediately before the source disclosure");
+      await pressKey(client, "Tab", "Tab", 9, `archive ${expected.id} source control keyboard focus`);
       const focused = await client.evaluate(`(() => {
         const card = [...document.querySelectorAll("[data-diagram-id]")][${index}];
         const source = card?.querySelector("details.diagram-source summary");
         const copy = card?.querySelector("[data-copy-diagram]");
         if (!card || !source || !copy) throw new Error("archive source or copy control missing");
-        source.focus();
-        const sourceFocused = document.activeElement === source;
+        const style = getComputedStyle(source);
+        const sourceOutline = {
+          width: style.outlineWidth,
+          style: style.outlineStyle,
+          color: style.outlineColor,
+          offset: style.outlineOffset,
+        };
         return {
           id: card.dataset.diagramId,
-          sourceFocused,
+          sourceFocused: document.activeElement === source,
+          sourceFocusVisible: source.matches(":focus-visible"),
+          sourceHovered: source.matches(":hover"),
+          sourceOutline,
           sourceText: card.querySelector("[data-source]")?.textContent.trim() ?? "",
           copyLabelBefore: copy.textContent.trim(),
         };
       })()`, `archive ${expected.id} source control focus`);
       assert(focused.id === expected.id, `archive ${expected.id} keyboard order`, `expected diagram ${expected.id}, got ${focused.id}`);
       assert(focused.sourceFocused, `archive ${expected.id} source control focus`, "readable source control could not receive focus");
+      assert(focused.sourceFocusVisible && !focused.sourceHovered,
+        `archive ${expected.id} source control visible keyboard focus`, "source focus was not keyboard-visible or depended on pointer hover");
+      assert(focused.sourceOutline.style === "solid" && Number.parseFloat(focused.sourceOutline.width) >= 2
+        && focused.sourceOutline.color !== "transparent"
+        && JSON.stringify(focused.sourceOutline) !== JSON.stringify(sourceFocusStart.sourceOutlineBefore),
+      `archive ${expected.id} source control visible keyboard focus`, "source disclosure did not gain a distinct, measurable focus outline");
       archiveKeyboardFocusOrder.push(`${focused.id}:source`);
 
       await pressKey(client, " ", "Space", 32, `archive ${expected.id} source control keyboard activation`);
       await waitFor(client, `document.querySelectorAll("[data-diagram-id]")[${index}]?.querySelector("details.diagram-source")?.open === true`, `archive ${expected.id} source disclosure keyboard activation`);
 
+      const copyFocusStart = await client.evaluate(`(() => {
+        const card = [...document.querySelectorAll("[data-diagram-id]")][${index}];
+        const copy = card?.querySelector("[data-copy-diagram]");
+        const sourceDownload = [...(card?.querySelectorAll(".diagram-actions a") ?? [])]
+          .find((link) => link.textContent.includes("Download source"));
+        if (!card || !copy || !sourceDownload) throw new Error("archive copy control or preceding source link missing");
+        const style = getComputedStyle(copy);
+        const copyOutlineBefore = {
+          width: style.outlineWidth,
+          style: style.outlineStyle,
+          color: style.outlineColor,
+          offset: style.outlineOffset,
+        };
+        sourceDownload.focus();
+        return {
+          id: card.dataset.diagramId,
+          precedingControlFocused: document.activeElement === sourceDownload,
+          copyOutlineBefore,
+        };
+      })()`, `archive ${expected.id} copy control keyboard focus setup`);
+      assert(copyFocusStart.id === expected.id && copyFocusStart.precedingControlFocused,
+        `archive ${expected.id} copy control keyboard focus setup`, "could not focus the control immediately before the copy button");
+      await pressKey(client, "Tab", "Tab", 9, `archive ${expected.id} copy control keyboard focus`);
       const copyFocused = await client.evaluate(`(() => {
         const card = [...document.querySelectorAll("[data-diagram-id]")][${index}];
         const copy = card?.querySelector("[data-copy-diagram]");
-        if (!copy) throw new Error("archive copy control missing");
-        copy.focus();
+        if (!card || !copy) throw new Error("archive copy control missing");
+        const style = getComputedStyle(copy);
         return {
           id: card.dataset.diagramId,
           copyFocused: document.activeElement === copy,
+          copyFocusVisible: copy.matches(":focus-visible"),
+          copyHovered: copy.matches(":hover"),
+          copyOutline: {
+            width: style.outlineWidth,
+            style: style.outlineStyle,
+            color: style.outlineColor,
+            offset: style.outlineOffset,
+          },
         };
       })()`, `archive ${expected.id} copy control focus`);
       assert(copyFocused.id === expected.id, `archive ${expected.id} keyboard order`, `expected diagram ${expected.id}, got ${copyFocused.id}`);
       assert(copyFocused.copyFocused, `archive ${expected.id} copy control focus`, "copy control could not receive focus");
+      assert(copyFocused.copyFocusVisible && !copyFocused.copyHovered,
+        `archive ${expected.id} copy control visible keyboard focus`, "copy focus was not keyboard-visible or depended on pointer hover");
+      assert(copyFocused.copyOutline.style === "solid" && Number.parseFloat(copyFocused.copyOutline.width) >= 2
+        && copyFocused.copyOutline.color !== "transparent"
+        && JSON.stringify(copyFocused.copyOutline) !== JSON.stringify(copyFocusStart.copyOutlineBefore),
+      `archive ${expected.id} copy control visible keyboard focus`, "copy button did not gain a distinct, measurable focus outline");
       archiveKeyboardFocusOrder.push(`${copyFocused.id}:copy`);
 
       await pressKey(client, " ", "Space", 32, `archive ${expected.id} copy control keyboard activation`);
@@ -888,22 +1074,53 @@ async function runAcceptance() {
     await client.send("Network.setBlockedURLs", { urls: [] });
     await client.send("Page.navigate", { url: archiveUrl });
     await waitFor(client, 'document.readyState === "complete" && document.querySelectorAll("[data-diagram-id]").length === 3', "archive live-render startup");
-    await waitFor(client, '[...document.querySelectorAll("[data-diagram-id] [data-diagram-status]")].every((status) => status.textContent.includes("Live Mermaid render")) && [...document.querySelectorAll("[data-diagram-id]")].every((card) => Boolean(card.querySelector(".mermaid svg")))', "archive live-render completion");
+    try {
+      await waitFor(
+        client,
+        '[...document.querySelectorAll("[data-diagram-id] [data-diagram-status]")].every((status) => status.textContent.includes("Live Mermaid render")) && [...document.querySelectorAll("[data-diagram-id]")].every((card) => Boolean(card.querySelector(".mermaid svg")))',
+        "archive all-featured-diagrams-rendered prerequisite",
+      );
+    } catch (error) {
+      let liveRenderState = [];
+      try {
+        liveRenderState = await client.evaluate(`(() => [...document.querySelectorAll("[data-diagram-id]")].map((card) => ({
+          id: card.dataset.diagramId,
+          status: card.querySelector("[data-diagram-status]")?.textContent.trim() ?? "",
+          failureStage: card.querySelector("[data-diagram-status]")?.dataset.failureStage ?? "",
+          renderedSvg: Boolean(card.querySelector(".mermaid svg")),
+        })))()`, "archive live-render failure classification");
+      } catch { /* Keep the render prerequisite failure if page inspection is unavailable. */ }
+      const detail = error instanceof Error ? error.message : String(error);
+      const diagnosis = archiveLiveRenderDiagnosis(liveRenderState.map(({ failureStage }) => failureStage));
+      throw new Error(`Acceptance failure [archive ${diagnosis}]: all three featured diagrams must render before live keyboard checks; ${detail}; state=${JSON.stringify(liveRenderState)}`);
+    }
     const archiveLive = await client.evaluate(`(() => [...document.querySelectorAll("[data-diagram-id]")].map((card) => ({
       id: card.dataset.diagramId,
       source: card.querySelector("[data-source]")?.textContent.trim() ?? "",
       status: card.querySelector("[data-diagram-status]")?.textContent.trim() ?? "",
       renderedSvg: Boolean(card.querySelector(".mermaid svg")),
+      svgRole: card.querySelector(".mermaid svg")?.getAttribute("role") ?? "",
+      svgName: card.querySelector(".mermaid svg")?.getAttribute("aria-label")?.trim() ?? "",
+      svgRoleDescription: card.querySelector(".mermaid svg")?.getAttribute("aria-roledescription") ?? "",
       fallbackVisible: card.querySelector(".diagram-fallback") instanceof HTMLImageElement && !card.querySelector(".diagram-fallback").hidden,
+      fallbackAlt: card.querySelector(".diagram-fallback")?.getAttribute("alt")?.trim() ?? "",
       sourceDisclosure: Boolean(card.querySelector("details.diagram-source [data-source]")),
+      sourceDisclosureSummary: card.querySelector("details.diagram-source summary")?.textContent.trim() ?? "",
+      failureStage: card.querySelector("[data-diagram-status]")?.dataset.failureStage ?? "",
     })))()`, "archive live-render state");
     assert(archiveLive.length === 3, "archive live-render state", `expected three featured diagrams, found ${archiveLive.length}`);
     for (const diagram of archiveLive) {
       assert(diagram.status === "Live Mermaid render" && diagram.renderedSvg && !diagram.fallbackVisible,
         `archive ${diagram.id} live-render state`, "Mermaid output did not replace the fallback image");
-      assert(diagram.source.length > 0 && diagram.sourceDisclosure,
-        `archive ${diagram.id} live-render source`, "readable Mermaid source is missing after live rendering");
+      assert(diagram.failureStage === "", `archive ${diagram.id} live-render diagnostic reset`, `unexpected failure stage after render: ${diagram.failureStage}`);
+      assert(diagram.svgRole === "img" && diagram.svgRoleDescription === "diagram",
+        `archive ${diagram.id} live Mermaid SVG role`, `expected a named image role for the rendered diagram, got ${diagram.svgRole || "no role"}`);
+      assert(diagram.svgName.length > 0 && diagram.svgName === diagram.fallbackAlt,
+        `archive ${diagram.id} live Mermaid SVG name`, "rendered SVG is missing the descriptive name from its static alternative");
+      assert(diagram.source.length > 0 && diagram.sourceDisclosure && diagram.sourceDisclosureSummary === "Read Mermaid source",
+        `archive ${diagram.id} live-render textual alternative`, "the readable Mermaid source disclosure is missing, unnamed, or empty after live rendering");
     }
+    passed.push("archive live Mermaid SVG names and source alternatives");
     passed.push("archive live Mermaid rendering");
 
     await client.evaluate(`Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined })`, "archive live keyboard clipboard fallback setup");
@@ -920,9 +1137,9 @@ async function runAcceptance() {
           sourceFocused: document.activeElement === source,
           sourceText: card.querySelector("[data-source]")?.textContent.trim() ?? "",
         };
-      })()`, `archive ${expected.id} live source control focus`);
+      })()`, `archive ${expected.id} live keyboard source control focus`);
       assert(focused.id === expected.id, `archive ${expected.id} live keyboard order`, `expected diagram ${expected.id}, got ${focused.id}`);
-      assert(focused.sourceFocused, `archive ${expected.id} live source control focus`, "readable source control could not receive focus");
+      assert(focused.sourceFocused, `archive ${expected.id} live keyboard source control focus`, "readable source control could not receive focus");
       archiveLiveKeyboardFocusOrder.push(`${focused.id}:source`);
 
       await pressKey(client, " ", "Space", 32, `archive ${expected.id} live source control keyboard activation`);
@@ -937,9 +1154,9 @@ async function runAcceptance() {
           id: card.dataset.diagramId,
           copyFocused: document.activeElement === copy,
         };
-      })()`, `archive ${expected.id} live copy control focus`);
+      })()`, `archive ${expected.id} live keyboard copy control focus`);
       assert(copyFocused.id === expected.id, `archive ${expected.id} live keyboard order`, `expected diagram ${expected.id}, got ${copyFocused.id}`);
-      assert(copyFocused.copyFocused, `archive ${expected.id} live copy control focus`, "copy control could not receive focus");
+      assert(copyFocused.copyFocused, `archive ${expected.id} live keyboard copy control focus`, "copy control could not receive focus");
       archiveLiveKeyboardFocusOrder.push(`${copyFocused.id}:copy`);
 
       await pressKey(client, " ", "Space", 32, `archive ${expected.id} live copy control keyboard activation`);

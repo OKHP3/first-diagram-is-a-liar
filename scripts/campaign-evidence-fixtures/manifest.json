@@ -7,6 +7,10 @@
     {
       "path": "safe/event-contract-prose.md",
       "label": "ordinary event-contract prose"
+    },
+    {
+      "path": "safe/event-contract-prose-bom.md",
+      "label": "UTF-8 BOM-prefixed ordinary field-name prose"
     }
   ],
   "blocked": [
@@ -53,6 +57,86 @@
     {
       "path": "blocked/evidence/network-location-export.ndjson",
       "label": "generated network and location export"
+    },
+    {
+      "path": "blocked/evidence/sample-records.ndjson",
+      "label": "NDJSON evidence attachment with unrelated keys"
+    },
+    {
+      "path": "blocked/evidence/sample-record.json",
+      "label": "JSON evidence attachment with unrelated keys"
+    },
+    {
+      "path": "blocked/evidence/sample-sheet.xls",
+      "label": "spreadsheet XLS attachment in evidence folder"
+    },
+    {
+      "path": "blocked/evidence/sample-workbook.xlsx",
+      "label": "spreadsheet XLSX attachment in evidence folder"
+    },
+    {
+      "path": "blocked/evidence/sample-bundle.zip",
+      "label": "compressed ZIP attachment in evidence folder"
+    },
+    {
+      "path": "blocked/evidence/sample-notes.md",
+      "label": "binary attachment disguised as Markdown evidence"
+    },
+    {
+      "path": "blocked/evidence/sample-notes.txt",
+      "label": "binary attachment disguised as text evidence"
+    },
+    {
+      "path": "blocked/alias-email-address.csv",
+      "label": "email_address CSV header"
+    },
+    {
+      "path": "blocked/alias-email-address-bom.csv",
+      "label": "UTF-8 BOM-prefixed first-column email_address CSV header"
+    },
+    {
+      "path": "blocked/alias-telephone.csv",
+      "label": "telephone CSV header"
+    },
+    {
+      "path": "blocked/alias-mobile-number.csv",
+      "label": "mobile_number CSV header"
+    },
+    {
+      "path": "blocked/alias-client-ip.csv",
+      "label": "client_ip CSV header"
+    },
+    {
+      "path": "blocked/alias-latitude.csv",
+      "label": "latitude CSV header"
+    },
+    {
+      "path": "blocked/alias-lon.csv",
+      "label": "lon CSV header"
+    },
+    {
+      "path": "blocked/alias-phone-number.ndjson",
+      "label": "phone_number NDJSON value"
+    },
+    {
+      "path": "blocked/alias-ip-addr.ndjson",
+      "label": "ip_addr NDJSON value"
+    },
+    {
+      "path": "blocked/alias-remote-addr.ndjson",
+      "label": "remote_addr NDJSON value"
+    },
+    {
+      "path": "blocked/alias-longitude.ndjson",
+      "label": "longitude NDJSON value"
+    },
+    {
+      "path": "blocked/alias-lat.ndjson",
+      "label": "lat NDJSON value"
+    },
+    {
+      "path": "blocked/alias-lng.ndjson",
+      "label": "lng NDJSON value"
     }
   ]
 }

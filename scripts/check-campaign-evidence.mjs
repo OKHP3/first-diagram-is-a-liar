@@ -15,6 +15,7 @@ const textExtensions = new Set([
   ".mjs",
   ".md",
   ".mmd",
+  ".ndjson",
   ".txt",
   ".ts",
   ".tsx",
@@ -61,9 +62,16 @@ const contentRules = [
       /\b(?:cookie|set-cookie|authorization|bearer|access_token|refresh_token|id_token|api_key)\b\s*["']?\s*(?::|=)\s*(?:"[^"\r\n]+"|'[^'\r\n]+'|[^\s,}]+)/iu,
   },
   {
-    name: "contact or network identifier value",
+    name: "contact, network or precise-location value",
     pattern:
-      /\b(?:email|phone|ip(?:_address)?|exact_location)\b\s*["']?\s*(?::|=)\s*(?:"[^"\r\n]+"|'[^'\r\n]+'|[^\s,}]+)/iu,
+      /\b(?:email|email_address|phone|phone_number|telephone|mobile_number|ip|ip_address|ip_addr|client_ip|remote_addr|exact_location|latitude|longitude|lat|lon|lng)\b\s*["']?\s*(?::|=)\s*(?:"[^"\r\n]+"|'[^'\r\n]+'|[^\s,}]+)/iu,
+  },
+  {
+    name: "contact, network or precise-location CSV header",
+    csvHeaderOnly: true,
+    // Leading \s also accepts a UTF-8 BOM before the first (possibly quoted) column.
+    pattern:
+      /(?:^|,)\s*"?(?:email_address|phone_number|telephone|mobile_number|ip_addr|client_ip|remote_addr|latitude|longitude|lat|lon|lng)"?\s*(?=,|$)/iu,
   },
   {
     name: "tracking identifier in URL",
@@ -169,13 +177,21 @@ async function scanFile(file, failures, { fixtureMode = false } = {}) {
   if (!textExtensions.has(extension)) return;
 
   const source = await readFile(file, "utf8");
-  if (isBinary(source)) return;
+  if (isBinary(source)) {
+    addFailure(
+      failures,
+      file,
+      "binary content under a text extension in campaign evidence",
+    );
+    return;
+  }
 
   // The approved label documents that the raw source is not attached. Remove
   // only that label from the scan; a real value next to it must still fail.
   const scanSource = source.replace(approvedAggregateLabel, "");
   for (const rule of contentRules) {
-    const match = rule.pattern.exec(scanSource);
+    if (rule.csvHeaderOnly && extension !== ".csv") continue;
+    const match = rule.pattern.exec(rule.csvHeaderOnly ? scanSource.split(/\r?\n/u, 1)[0] : scanSource);
     rule.pattern.lastIndex = 0;
     if (match) {
       addFailure(failures, file, `possible ${rule.name}`, lineNumber(scanSource, match.index));

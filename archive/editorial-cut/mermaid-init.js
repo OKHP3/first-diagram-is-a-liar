@@ -16,24 +16,36 @@ function campaignParameters() {
     }, {});
 }
 
-function showFallback(card, error) {
+function showFallback(card, failureStage) {
   const status = card.querySelector("[data-diagram-status]");
   const fallback = card.querySelector(".diagram-fallback");
   const block = card.querySelector(".mermaid");
   if (status) status.textContent = "Live render unavailable — static fallback shown";
+  if (status) status.dataset.failureStage = failureStage;
   if (fallback) fallback.hidden = false;
   if (block) {
     block.classList.add("mermaid--fallback");
     block.setAttribute("aria-hidden", "true");
   }
-  console.warn("Mermaid diagram fallback active", error);
 }
 
 function showLive(card) {
   const status = card.querySelector("[data-diagram-status]");
   const fallback = card.querySelector(".diagram-fallback");
   if (status) status.textContent = "Live Mermaid render";
+  if (status) delete status.dataset.failureStage;
   if (fallback) fallback.hidden = true;
+}
+
+function labelLiveDiagram(card) {
+  const svg = card.querySelector(".mermaid svg");
+  const fallback = card.querySelector(".diagram-fallback");
+  const accessibleName = fallback?.getAttribute("alt")?.trim();
+  if (!svg) throw new Error(`Rendered SVG is missing for diagram ${card.dataset.diagramId}`);
+  if (!accessibleName) throw new Error(`Fallback alt text is missing for diagram ${card.dataset.diagramId}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", accessibleName);
+  svg.setAttribute("aria-roledescription", "diagram");
 }
 
 function diagramAction(link) {
@@ -98,8 +110,26 @@ async function renderDiagrams() {
   const blocks = cards.map((card) => card.querySelector(".mermaid")).filter(Boolean);
   if (!blocks.length) return;
 
+  cards.forEach((card) => {
+    const status = card.querySelector("[data-diagram-status]");
+    if (status) status.dataset.failureStage = "import-pending";
+  });
+
+  let mermaid;
   try {
-    const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs");
+    ({ default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs"));
+  } catch (error) {
+    cards.forEach((card) => showFallback(card, "import"));
+    console.warn("Mermaid import/CDN unavailable; static fallback shown", error);
+    return;
+  }
+
+  cards.forEach((card) => {
+    const status = card.querySelector("[data-diagram-status]");
+    if (status) status.dataset.failureStage = "render-pending";
+  });
+
+  try {
     const styles = getComputedStyle(document.body);
     const value = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
     mermaid.initialize({
@@ -119,6 +149,7 @@ async function renderDiagrams() {
       flowchart: { curve: "basis", nodeSpacing: 60, rankSpacing: 70 },
     });
     await mermaid.run({ nodes: blocks });
+    cards.forEach(labelLiveDiagram);
     cards.forEach(showLive);
     track("diagram_render", {
       diagram_count: blocks.length,
@@ -126,7 +157,8 @@ async function renderDiagrams() {
       content_version: CONTENT_VERSION,
     });
   } catch (error) {
-    cards.forEach((card) => showFallback(card, error));
+    cards.forEach((card) => showFallback(card, "render"));
+    console.warn("Mermaid render failed; static fallback shown", error);
   }
 }
 

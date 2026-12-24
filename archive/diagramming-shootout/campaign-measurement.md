@@ -219,6 +219,18 @@ aggregate-summary label and ordinary event-contract prose, but it cannot
 decide whether pixels in a novel image are safe; the completed owner review
 record is the required human gate for that decision.
 
+For value-bearing structured keys, the restricted contact aliases are
+`email_address`, `phone_number`, `telephone`, and `mobile_number` alongside
+`email` and `phone`. Network aliases are `ip_addr`, `client_ip`, and
+`remote_addr` alongside `ip` and `ip_address`. Precise-coordinate aliases
+`latitude`, `longitude`, `lat`, `lon`, and `lng` are restricted alongside
+`exact_location`; either coordinate alone is enough to stop a raw export.
+CSV headers with these alternate names are also blocked, even when a sample
+row has no recognizable email or IP address. These checks target structured
+field/value pairs and CSV headers, not ordinary prose that names fields in an
+event contract. This is a stop signal for review, not proof that a differently
+named export is safe.
+
 The same validation command runs the maintained fixture suite in
 `scripts/campaign-evidence-fixtures`. When a new export format appears, add a
 small fixture containing placeholders only, put it under `blocked/`, and add
