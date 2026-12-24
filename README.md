@@ -184,6 +184,18 @@ are recorded in the dated final evidence gate and current hosted evidence:
 [`docs/final-evidence-gate-2026-08-27.md`](docs/final-evidence-gate-2026-08-27.md);
 this repository makes no claim of `.replit.app` publication.
 
+The [contract rule audit](.github/workflows/audit-contract-rule.yml) runs daily
+and on manual dispatch. It reads GitHub's
+[active rules for `main`](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch)
+and fails if `contracts` is not a required status or
+the rules cannot be read. Check failed runs in Actions and restore the active
+ruleset's `contracts` requirement; this audit is an alert, not a replacement for
+branch protection. The endpoint requires **Metadata: read** repository permission
+(included in the workflow's `GITHUB_TOKEN`); `contents: read` is used for
+checkout. A local run needs `GITHUB_REPOSITORY=owner/repo` and a `GH_TOKEN`
+with Metadata: read. Run `npm run test:contract-rule-audit` for the offline
+checks.
+
 After a task merge, the environment runs `scripts/post-merge.sh`. It installs
 from the committed npm lockfile, typechecks, builds, and reruns the archive and
 Mermaid checks. The hook is root-only because this repository has no backend,

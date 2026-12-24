@@ -9,13 +9,14 @@
     "build": "npm run check && vite build",
     "preview": "vite preview",
     "check:archive": "node scripts/check-archive.mjs",
-    "check:campaign-evidence": "node scripts/check-campaign-evidence.mjs && node scripts/test-campaign-evidence.mjs",
+    "check:campaign-evidence": "node scripts/check-campaign-evidence.mjs && node scripts/test-campaign-evidence.mjs && node --test scripts/test-campaign-evidence.test.mjs",
     "health:mermaid": "node scripts/check-mermaid-delivery.mjs",
     "benchmark:mermaid": "node scripts/benchmark-mermaid.mjs",
     "check:workflows": "node scripts/check-workflows.mjs",
     "test:contracts": "npm run check:workflows && node --experimental-strip-types scripts/pure-contracts.mjs",
     "test:acceptance": "node scripts/browser-acceptance.mjs",
     "audit:technologies": "node scripts/technology-audit.mjs",
+    "test:contract-rule-audit": "node --test scripts/audit-contract-rule.test.mjs",
     "test:technology-audit": "node --test scripts/technology-audit.test.mjs"
   },
   "dependencies": {
@@ -24,7 +25,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "tailwindcss": "4.3.3",
-    "vite": "8.3.4"
+    "vite": "8.4.6"
   },
   "devDependencies": {
     "@types/node": "26.6.5",

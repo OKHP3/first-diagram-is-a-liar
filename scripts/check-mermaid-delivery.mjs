@@ -31,7 +31,7 @@ for (const relative of requiredLocal) {
 const urls = [
   "https://overkillhill.com/writings/first-diagram-is-a-liar/",
   "https://github.com/OKHP3/first-diagram-is-a-liar",
-  "https://www.linkedin.com/pulse/first-diagram-usually-liar-jamie-hill",
+  "https://www.linkedin.com/pulse/first-diagram-usually-liar-jamie-hill-lv3hc/",
   "https://replit.com/refer/overkillhillp3",
   "https://mermaidchart.cello.so/UhVlNtC2MlS",
   "https://ko-fi.com/T6T71HCY6A",

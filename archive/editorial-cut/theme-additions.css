@@ -213,6 +213,13 @@
   text-decoration: underline;
 }
 
+.diagram-actions a:focus-visible,
+.diagram-actions button:focus-visible,
+.diagram-source summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 .diagram-stage {
   min-height: 8rem;
   position: relative;
