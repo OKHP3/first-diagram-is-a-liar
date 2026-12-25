@@ -1,0 +1,69 @@
+flowchart TD
+    A["💡 Spark — what if visuals\nbeat walls of text?"] --> B["Define the thesis:\ncommunication multiplier"]
+    B --> C{"Worth a post?"}
+    C -->|"Not yet —\npark it"| C2["Revisit when\nthe angle sharpens"]
+    C -->|"Yes"| D["Draft the outline"]
+
+    D --> E{"What medium\ncarries the message?"}
+    E -->|"Text only"| F["Write a first draft"]
+    E -->|"Visual + Text"| G["Pick a diagramming approach"]
+
+    F --> F2{"Reread — does\ntext alone land?"}
+    F2 -->|"Nope — needs\na visual"| G
+    F2 -->|"Good enough"| PUB
+
+    G --> H{"Which tool?"}
+    H -->|"Figma / Canva"| H2["Too slow for\nthe ideation stage"]
+    H -->|"Mermaid"| I["Text-in, diagram-out\nLLM-native"]
+    H2 -.->|"Back to the\ndrawing board"| H
+
+    I --> J["Prompt the LLM:\ndescribe the process"]
+    J --> K["LLM returns\nMermaid code"]
+    K --> L["Render + review"]
+
+    L --> M{"Does it capture\nthe real process?"}
+    M -->|"Too linear —\ntoo clean"| N["Revise the prompt:\nadd forks, loops, mess"]
+    N --> J
+    M -->|"Close — but\nneeds styling"| O["Adjust colors,\narrows, shapes"]
+    O --> L
+    M -->|"Nailed it"| P["Write the post\naround the diagram"]
+
+    P --> Q{"Post + diagram\nwork together?"}
+    Q -->|"Diagram\noversells it"| R["Trim the copy —\nlet the visual lead"]
+    Q -->|"Post\novershadows"| S["Simplify text —\namplify the diagram"]
+    R --> Q
+    S --> Q
+    Q -->|"Balanced"| T["Drop Mermaid code\nin the comments"]
+    T --> PUB["🚀 Publish"]
+
+    PUB -.->|"Reader copies code,\nrenders it, gets it instantly"| J
+
+    %% === COLOR SYSTEM ===
+    %% Purple:  spark / origin
+    %% Slate:   text-only path
+    %% Warm brown + dashed:  dead ends / parked ideas
+    %% Green:   Mermaid / LLM nodes
+    %% Blue:    LLM output
+    %% Amber:   revision loops
+    %% Bold green: publish
+
+    style A fill:#2d2a4a,color:#d4d0f0,stroke:#6c63a0,stroke-width:2px
+    style C2 fill:#3a2a2a,color:#e0c0b0,stroke:#8a6a5a,stroke-dasharray:5 5
+    style F fill:#2a3040,color:#c8d8e8,stroke:#5a7a9a
+    style H2 fill:#3a2a2a,color:#e0c0b0,stroke:#8a6a5a,stroke-dasharray:5 5
+    style I fill:#1e3a2e,color:#c0e8d0,stroke:#4a8a6a,stroke-width:2px
+    style J fill:#1e3a2e,color:#c0e8d0,stroke:#4a8a6a
+    style K fill:#1e2e3a,color:#c0d8f0,stroke:#4a6a8a,stroke-width:2px
+    style N fill:#3a3020,color:#e8dcc0,stroke:#8a7a4a
+    style O fill:#3a3020,color:#e8dcc0,stroke:#8a7a4a
+    style R fill:#3a3020,color:#e8dcc0,stroke:#8a7a4a
+    style S fill:#3a3020,color:#e8dcc0,stroke:#8a7a4a
+    style PUB fill:#1a3a1a,color:#c0e8c0,stroke:#4a8a4a,stroke-width:3px
+
+    linkStyle 1 stroke:#6c63a0,stroke-width:2px
+    linkStyle 3 stroke:#4a8a4a,stroke-width:2px
+    linkStyle 7 stroke:#8a6a5a,stroke-dasharray:5 5
+    linkStyle 10 stroke:#8a6a5a,stroke-dasharray:5 5
+    linkStyle 14 stroke:#8a7a4a,stroke-dasharray:4 4
+    linkStyle 17 stroke:#8a7a4a,stroke-dasharray:4 4
+    linkStyle 18 stroke:#8a7a4a,stroke-dasharray:4 4

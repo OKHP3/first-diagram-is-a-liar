@@ -10,7 +10,9 @@ holds the source material that makes the tutorial inspectable.
   companion chapters.
 - `notion-captures/` is a public-safe normalized copy of the six supplied
   Notion sources, including the v0.8 and v0.9 label reconciliation.
-- `member-deliberations/` holds the Replit specialty-role records.
+- `member-deliberations/` holds the Replit specialty-role records and three
+  unscored drafts from a parallel Claude thread, including an actual first
+  diagram.
 - `editorial-cut/` is the prepared local HTML article cut. It is not evidence
   of a deployed v1.0 publication.
 - `legacy-exports/` holds selected source captures and older exports that were
