@@ -1,0 +1,92 @@
+flowchart TD
+    %% ─── PHASE 1: IDEATION ───
+    subgraph IDEATION ["⠀⠀⠀💡 IDEATION⠀⠀⠀"]
+        direction TB
+        A(["Spark: what if visuals\nbeat walls of text?"]):::spark
+        A --> B["Define the thesis"]:::core
+        B --> C{"Worth\na post?"}:::gate
+        C -->|"Not yet"| C2(["Park it —\nrevisit later"]):::dead
+        C -->|"Yes"| D["Draft the outline"]:::core
+    end
+
+    %% ─── PHASE 2: MEDIUM DECISION ───
+    subgraph MEDIUM ["⠀⠀⠀🎯 MEDIUM⠀⠀⠀"]
+        direction TB
+        E{"What medium\ncarries the message?"}:::gate
+        E -->|"Text only"| F["Write a first draft"]:::alt
+        E -->|"Visual + Text"| G["Pick a diagramming tool"]:::core
+        F --> F2{"Reread — does\ntext alone land?"}:::gate
+        F2 -->|"Nope"| G
+        F2 -->|"Good enough"| PUB
+    end
+
+    %% ─── PHASE 3: TOOL SELECTION ───
+    subgraph TOOLS ["⠀⠀⠀🔧 TOOL SELECTION⠀⠀⠀"]
+        direction TB
+        H{"Which tool?"}:::gate
+        H -->|"Figma / Canva"| H2(["Too slow for\nideation stage"]):::dead
+        H -->|"Mermaid"| I["Text-in, diagram-out\nLLM-native"]:::mermaid
+        H2 -.->|"Back to the\ndrawing board"| H
+    end
+
+    %% ─── PHASE 4: BUILD + REVISE ───
+    subgraph BUILD ["⠀⠀⠀🤖 BUILD + REVISE⠀⠀⠀"]
+        direction TB
+        J["Prompt the LLM:\ndescribe the process"]:::mermaid
+        J --> K[/"LLM returns\nMermaid code"/]:::output
+        K --> L["Render + review"]:::core
+        L --> M{"Captures the\nreal process?"}:::gate
+        M -->|"Too linear —\nit's lying"| N["Revise prompt:\nadd forks, loops, mess"]:::revise
+        N --> J
+        M -->|"Close — needs\nstyling"| O["Adjust colors,\narrows, shapes"]:::revise
+        O --> L
+        M -->|"Nailed it"| P["Write the post\naround the diagram"]:::core
+    end
+
+    %% ─── PHASE 5: CALIBRATE + SHIP ───
+    subgraph SHIP ["⠀⠀⠀🚀 CALIBRATE + SHIP⠀⠀⠀"]
+        direction TB
+        Q{"Post + diagram\nwork together?"}:::gate
+        Q -->|"Diagram\noversells it"| R["Trim the copy —\nlet visual lead"]:::revise
+        Q -->|"Post\novershadows"| S["Simplify text —\namplify diagram"]:::revise
+        R --> Q
+        S --> Q
+        Q -->|"Balanced"| T["Drop code\nin comments"]:::core
+        T --> PUB(["🚀 Publish"]):::publish
+    end
+
+    %% ─── CONNECTIONS BETWEEN PHASES ───
+    D --> E
+    G --> H
+    I --> J
+    P --> Q
+
+    %% ─── THE RECURSIVE LOOP ───
+    PUB -.->|"Reader copies code,\nrenders it, gets it instantly"| J
+
+    %% ─── CLASS DEFINITIONS ───
+    classDef spark fill:#2d2a4a,color:#d4d0f0,stroke:#7c73b0,stroke-width:2px
+    classDef core fill:#1e2d3d,color:#c0d8e8,stroke:#4a7a9a,stroke-width:1.5px
+    classDef gate fill:#2a2040,color:#d0c8e8,stroke:#6b5b9a,stroke-width:1.5px
+    classDef dead fill:#3a2a2a,color:#e0c0b0,stroke:#8a6a5a,stroke-width:1.5px,stroke-dasharray:5 5
+    classDef alt fill:#2a3040,color:#b8c8d8,stroke:#5a7090,stroke-width:1px
+    classDef mermaid fill:#1e3a2e,color:#b0e8c0,stroke:#4a8a6a,stroke-width:2px
+    classDef output fill:#1e2e3a,color:#a8d0f0,stroke:#4a6a8a,stroke-width:2px
+    classDef revise fill:#3a3020,color:#e8dcc0,stroke:#8a7a4a,stroke-width:1.5px
+    classDef publish fill:#1a3a1a,color:#c0e8c0,stroke:#4a8a4a,stroke-width:3px
+
+    %% ─── SUBGRAPH STYLING ───
+    style IDEATION fill:#0d0d1a,color:#8888aa,stroke:#333355,stroke-width:1px
+    style MEDIUM fill:#0d1218,color:#8899aa,stroke:#2a3a4a,stroke-width:1px
+    style TOOLS fill:#0d1810,color:#88aa88,stroke:#2a4a2a,stroke-width:1px
+    style BUILD fill:#101018,color:#9988aa,stroke:#2a2a4a,stroke-width:1px
+    style SHIP fill:#0d180d,color:#88aa88,stroke:#2a4a2a,stroke-width:1px
+
+    %% ─── LINK STYLING ───
+    linkStyle 2 stroke:#8a6a5a,stroke-dasharray:5 5
+    linkStyle 8 stroke:#8a6a5a,stroke-dasharray:5 5
+    linkStyle 11 stroke:#8a6a5a,stroke-dasharray:5 5
+    linkStyle 14 stroke:#8a7a4a,stroke-dasharray:4 4
+    linkStyle 16 stroke:#8a7a4a,stroke-dasharray:4 4
+    linkStyle 19 stroke:#8a7a4a,stroke-dasharray:4 4
+    linkStyle 20 stroke:#8a7a4a,stroke-dasharray:4 4
