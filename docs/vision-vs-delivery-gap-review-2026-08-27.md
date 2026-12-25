@@ -1,5 +1,13 @@
 # Vision vs. Delivery Gap Review — 2026-08-27
 
+> **Status note, 2026-12-24.** This is a dated snapshot. Do not work from its
+> gap list. By 2026-09-20 the Pages tutorial, separate specialty presentation,
+> handoff export, test scripts, diagram-count wording, and project card had
+> shipped. The project page later moved to
+> <https://overkillhill.com/projects/diagram-truth/>. Analytics was added on
+> 2026-09-26. The Final Cut was published on 2026-09-29; see the
+> [publication record](final-publication/publication-record.md).
+
 Status: report-only. No code, archive, or public-site content changed.
 Reviewed by: Claude (Cowork), against repo clone + live overkillhill.com/projects/
 Builds on: docs/first-diagram-is-a-liar-application-prd.md (2026-08-26), which already contains a correct gap register (G-01 to G-08) and an 8-task Replit implementation plan (FD-001 to FD-008). This review's job was to check whether that plan has actually shipped. It has not.

@@ -36,25 +36,26 @@ This roadmap describes planned updates, public milestones, and content releases 
 See the [v0.8 publication record](v0.8-publication-2026-09-28.md).
 The standalone companion feed-post remains a draft.
 
-## V1.0 (prepared, unpublished; release decision deferred 2026-09-03)
-- [ ] Verify and publish the full editorial cut
+## V1.0 (published 2026-09-29)
+- [x] Verify and publish the full editorial cut
 - [x] Freeze the exact local editorial source and record its evidence boundary
 - [x] Record the targeted count-label correction and repaired-link deployments
 - [x] Re-run hosted Mermaid verification, including ChatGPT V2
 - [x] Record campaign/readout absence explicitly rather than treating it as zero
 - [x] Verify and record the ARTICLE-0.5 rollback identifiers
-- [ ] Obtain owner approval for the full editorial cut and publication scope
-- [ ] Capture the full-cut external deployment, canonical/social checks, and
+- [x] Obtain owner approval for the full editorial cut and publication scope
+- [x] Capture the full-cut external deployment, canonical/social checks, and
       final publication decision
 - [x] Public repository finalized and documented
 - [x] Finalized slide decks, poll results, and artifact index
 
-The 2026-09-03 evidence closure is **DEFERRED**: technical delivery checks
-pass with documented limitations, but the full cut has no owner approval or
-external deployment record. That dated decision described the then-live v0.5
-article; the v0.8 addition above was published separately. No v1.0 date or
-performance result is assigned. See
-[`article-1.0-release-evidence-2026-09-03.md`](article-1.0-release-evidence-2026-09-03.md).
+The Final Cut was published and observed on 2026-09-29. See the
+[publication record](final-publication/publication-record.md). No campaign
+performance result is assigned.
+
+The 2026-09-03 evidence closure recorded **DEFERRED**, with no owner approval or
+external deployment record for the full cut at that date. It is kept as history
+in [`article-1.0-release-evidence-2026-09-03.md`](article-1.0-release-evidence-2026-09-03.md).
 
 ## Ongoing
 - Maintain diagram archive with updated Mermaid sources
