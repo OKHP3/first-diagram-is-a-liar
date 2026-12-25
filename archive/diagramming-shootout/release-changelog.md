@@ -2,6 +2,13 @@
 
 This changelog tracks public-facing story states, not every file operation.
 
+## 2026-09-29: Final Cut published
+
+Recorded on 2026-12-24, after the fact. The Final Cut (Article v1.0) is the
+current public release and supersedes the "current" and "unpublished" labels in
+the entries below. Receipts are in the
+[publication record](../../docs/final-publication/publication-record.md).
+
 ## 2026-09-01 — approved count-label correction deployed
 
 - Published the approved wording, **15 diagram records across V1 and V2,
