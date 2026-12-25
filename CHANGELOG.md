@@ -15,6 +15,15 @@ All notable public-facing changes to **The First Diagram Is Usually a Liar** pro
 
 This changelog tracks the evolution of the article, supporting artifacts, and the ETCH-AI-SKETCH methodology archive.
 
+## 2026-09-29: Final Cut published
+
+Added after the fact on 2026-12-24.
+
+- Published the Final Cut to the existing LinkedIn article, added one comment,
+  then published the OverKill Hill website story, labeled Article v1.0.
+- This supersedes the DEFERRED decision recorded on 2026-09-03 below.
+- Receipts: `docs/final-publication/publication-record.md`.
+
 ## 2026-09-03 — ARTICLE-1.0 evidence closure deferred
 
 - Froze the local `ARTICLE-1.0` editorial source identity and recorded the
