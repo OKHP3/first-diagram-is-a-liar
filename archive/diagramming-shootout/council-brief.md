@@ -76,6 +76,9 @@ The only members whose outputs are directly comparable to each other.
 Same brief delivered cold. Same paid-tier access. Same deliverable
 expectations. Same starting conditions.
 
+> Note added December 2026: "Same paid-tier access" does not hold for Gemini,
+> which ran on the free tier. The Gemini note below the table is correct.
+
 | Model | Tier | V1 | V2 | Contribution |
 |---|---|---|---|---|
 | ChatGPT | Paid | ✓ | ✓ | Strongest all-around scaffolding and synthesis |
