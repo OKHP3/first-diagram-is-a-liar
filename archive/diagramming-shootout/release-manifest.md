@@ -1,5 +1,10 @@
 # Canonical Release Manifest
 
+> **Publication update, 2026-12-24.** The Final Cut (Article v1.0) was
+> published on 2026-09-29. Statements below that call v1.0 unpublished, or call
+> v0.5 the current public release, are historical. See the
+> [publication record](../../docs/final-publication/publication-record.md).
+
 **Project:** ETCH-AI-SKETCH — *The First Diagram Is Usually a Liar*
 **Canonical owner:** Jamie Hill, published through OverKill Hill P³™
 **Record status:** Canonical as of 2026-08-24; later edits must preserve this sequence.

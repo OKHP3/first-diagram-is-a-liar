@@ -1,5 +1,10 @@
 # Canonical Story — ETCH-AI-SKETCH
 
+> **Publication update, 2026-12-24.** The Final Cut (Article v1.0) was
+> published on 2026-09-29. Statements below that call v1.0 unpublished, or call
+> v0.5 the current public release, are historical. See the
+> [publication record](../../docs/final-publication/publication-record.md).
+
 This is the source of truth for the public story. Derivative pages, decks,
 posts, and member notes may preserve their original voice, but their labels
 must not contradict this sequence. The external production page was checked
