@@ -1,5 +1,10 @@
 # ETCH-AI-SKETCH — Vibe Diagramming Shootout
 
+> **Publication update, 2026-12-24.** The Final Cut (Article v1.0) was
+> published on 2026-09-29. Statements below that call v1.0 unpublished, or call
+> v0.5 the current public release, are historical. See the
+> [publication record](../../docs/final-publication/publication-record.md).
+
 **Seven named participants across four tiers. Same brief. Two rounds. One human orchestrator.**
 
 The canonical sequence is **Article v0.1 → Council Round 1 / V1 → Council
