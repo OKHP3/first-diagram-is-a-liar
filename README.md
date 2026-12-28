@@ -45,6 +45,7 @@ assumed.
 
 | Resource | Understand it | Use or inspect it |
 |---|---|---|
+| ReFolDec | How this article fits alongside BPMN for Mermaid and Mermaid Theme Builder | [See the family map](https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map) |
 | Skillz Forge | [Project and approach](https://overkillhill.com/skillz-forge/) | [Browse the skill catalog](https://okhp3.github.io/skillz/) |
 | Mermaid Theme Builder | [Styling workflow](https://overkillhill.com/projects/mermaid-theme-builder/) | [Open the workbench](https://okhp3.github.io/mermaid-theme-builder/) |
 | BPMN for Mermaid | [Process-knowledge project](https://overkillhill.com/projects/bpmn-for-mermaid/) | [Explore the application](https://okhp3.github.io/mermaid-diagram-bpmn/) |
