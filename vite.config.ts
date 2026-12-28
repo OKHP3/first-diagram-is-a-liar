@@ -31,7 +31,7 @@ export default defineConfig({
 // Only the delivery wrapper changes; external publication states stay separate.
 function finalCutReadingEdition() {
   return readFileSync(new URL("./docs/final-publication/website-candidate.html", import.meta.url), "utf8")
-    .replace('<meta name="robots" content="noindex,nofollow">', '<link rel="canonical" href="https://okhp3.github.io/first-diagram-is-a-liar/final-cut.html">')
+    .replace('<meta name="robots" content="noindex,nofollow">', '<link rel="canonical" href="https://overkillhill.com/writings/first-diagram-is-a-liar/">')
     .replace("The First Diagram Is Usually a Liar | Candidate", "The First Diagram Is Usually a Liar | Final Cut")
     .replace("</head>", `${readingMetadata()}</head>`)
     .replace(/<aside>.*?<\/aside>/s, '<aside><a href="https://overkillhill.com/">OverKill Hill P³ · Project home</a> · <a href="./">Use the interactive field guide →</a><br><strong>The Final Cut · September 29, 2026.</strong> Read the story here or explore its ideas in the application, created using <a href="https://replit.com">Replit</a>. The <a href="https://overkillhill.com/writings/first-diagram-is-a-liar/">OverKill Hill story page</a> connects the wider project. <a href="https://github.com/OKHP3/first-diagram-is-a-liar/tree/main/docs/final-publication">Source and review records</a> remain inspectable; website and LinkedIn editions have separate publication records.</aside>');
