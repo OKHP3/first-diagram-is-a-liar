@@ -60,7 +60,19 @@ This is one person's trial on the product as it was in April 2026. No transcript
 | Turn | Role | Role confidence | Boundary evidence | Content elements | Summary |
 |---|---|---|---|---|---|
 | 0 to 5 | user, assistant | high | structured chat record | E001 | Scope of v0.2, Mermaid explainer, Mermaid.ai finding, first post draft |
-| 6 to 13 | user, assistant | high | structured chat record | E002 | 6 to 31 | generated_file | assistant | text-extracted | draft payloads pasted back as attachments at turns 8, 10 and 28 | decisions, lines and alternatives below | compress |
+| 6 to 13 | user, assistant | high | structured chat record | E002 | Four pieces, two-AI merge, peer review, editor handoff |
+| 14 to 25 | user, assistant | high | structured chat record | E007 | Reading time and length math, patch sizing |
+| 26 to 31 | user, assistant | high | structured chat record | E002 | Rebuilt article and website patches |
+| 32 to 35 | user, assistant | high | structured chat record | E003 | Review of the edited article and post |
+| 36 to 49 | user, assistant | high | structured chat record | E004, E005 | Banner lines, link target, Replit prompt |
+| 50 to 54 | user, assistant | high | structured chat record | E006 | Later capture runs in December 2026; process only |
+
+## Content element ledger
+
+| Element | Turn | Type | Owner | Fidelity | Source locator | Destination reference | Catalog action |
+|---|---|---|---|---|---|---|---|
+| E001 | 0 to 5 | citation | assistant | text-extracted | three-line Mermaid flowchart sample | not needed; any basic sample serves | compress |
+| E002 | 6 to 31 | generated_file | assistant | text-extracted | draft payloads pasted back as attachments at turns 8, 10 and 28 | decisions, lines and alternatives below | compress |
 | E003 | 32 to 35 | file | user | text-extracted | editor's article draft and links to private editor pages | decisions and shipped note below | compress |
 | E004 | 36 to 49 | image | user | verbatim | two phone screenshots of the site banner | banner decisions below | omit-with-reason |
 | E005 | 48 to 49 | generated_file | assistant | referenced-not-supplied | banner prompt for Replit | rules summarized under reusable methods | retain |
@@ -126,7 +138,6 @@ The new page sections came mostly from the editor's article text. The website pa
 - **One launch, four jobs:** post for the hook and finding, comment as the bridge, article for the story, website for the fullest treatment.
 - **Fenced build prompts:** name the one file, list the changes, then list what must not change, and check narrow-screen wrap.
 - **Check first-person drafts:** confirm every concrete detail in AI-drafted first-person copy against what the author actually said before publishing.
-
 - **Sizing a patch:** at an assumed 200 words per minute, the session targeted 700 to 900 new words for the website and 500 to 700 for the article (proposal; the rebuilt drafts ran longer).
 - **Define before you argue:** ChatGPT pointed to Mermaid's own description, a JavaScript-based diagramming tool that uses Markdown-inspired text definitions ([Mermaid introduction](https://mermaid.js.org/intro/), as cited in April 2026).
 
