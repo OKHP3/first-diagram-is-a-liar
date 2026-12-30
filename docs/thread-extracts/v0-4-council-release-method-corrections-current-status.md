@@ -41,7 +41,7 @@ This chat produced the v0.4 Council layer of The First Diagram Is Usually a Liar
 | Material class | Assessed | Retained | Compressed | Omitted with reason | Missing or unavailable | Notes |
 |---|---:|---:|---:|---:|---:|---|
 | Turn groups | 8 | 7 | 7 | 1 | 0 | Group T008 is the December capture run |
-| Attachments | 4 | 0 | 0 | 0 | 4 | Not opened in this pass |
+| Attachments | 4 | 3 | 3 | 1 | 0 | Opened 2026-12-30 |
 | Corrections | 7 | 7 | 0 | 0 | 0 | |
 | Reusable methods | 5 | 5 | 5 | 0 | 0 | |
 
@@ -68,14 +68,17 @@ Jamie asked to move the article from v0.3 to v0.4. v0.3 had been mostly pictures
 
 | Element | Turn | Type | Owner | Fidelity | Source locator | Destination reference | Catalog action |
 |---|---|---|---|---|---|---|---|
-| E001 | T001 | file | user | referenced-not-supplied | attachments at messages 4, 10, 32 and 50 | none | flag-missing |
+| E001 | T001 | file | user | text-extracted | pasted copy of the published v0.3 article (message 4) | LinkedIn article linked in `docs/linkedin/catch-up/publication-record.md` | compress |
 | E002 | T003 | generated_file | assistant | description-only | directive text in chat | website commits listed below | compress |
 | E003 | T005 | generated_file | assistant | description-only | private working drafts | published Final Cut in this repository | omit-with-reason |
 | E004 | T006 | citation | assistant | metadata-only | https://www.perplexity.ai/hub/blog/introducing-model-council | value inventory | retain |
+| E005 | T002 | file | user | text-extracted | pasted working draft of v0.4 with a covering note (message 10) | decisions, reusable assets and limits below | compress |
+| E006 | T004 | file | user | text-extracted | another assistant's recheck of the live site (message 32) | decisions and limits below | compress |
+| E007 | T008 | file | user | text-extracted | the December capture instruction (message 50) | none | omit-with-reason: an instruction for the capture run, with private locators |
 
 ## Normalization exceptions
 
-Some long assistant turns were truncated in the read used for this pass. Authorship of individual lines in the pre-existing v0.4 draft is unknown because several tools edited it.
+Some long assistant turns were truncated in the read used for this pass. Authorship of individual lines in the pre-existing v0.4 draft is unknown because several tools edited it. The four attachments were opened on 2026-12-30.
 
 ## Value inventory
 
@@ -83,6 +86,7 @@ Some long assistant turns were truncated in the read used for this pass. Authors
 |---|---|---|---|
 | Purpose | Ship v0.4: the story of why a council | stated | T001 |
 | Release system | Article grows 500 to 800 words per version; post about 1,200 characters covering only the change; comment 400 to 800 characters | stated | T001 |
+| v0.4 scope | Introduce the council and co-opetition: why more than one model, not how the members scored | stated | E005 |
 | Authority | The website is the public source and the place to send readers | stated | T003 |
 | Reusable assets | Release system, directive structure, live-page check, merge check, reading-time check | stated / inferred | T003 to T005 |
 
@@ -90,6 +94,7 @@ Some long assistant turns were truncated in the read used for this pass. Authors
 
 - The LinkedIn article is the main artifact. Posts, comments and polls serve it.
 - v0.4 returns to prose.
+- v0.4 introduces the council. Council scoring and member interviews belong to v0.5 (stated in E005 and repeated in E006).
 - Website directives must be long, step by step and self-checking. A short brief left too much room to wander.
 - Poll dates run to the last close (May 7), not the last launch (April 30).
 - One working v0.4 draft, with duplicates removed.
@@ -130,6 +135,11 @@ Claims made in the chat that were wrong:
 | The repository lagged the live site | The commits were already there. |
 | The merged draft lost nothing | It dropped the council opening and, until restored, other lines. |
 
+Two points from the attachments:
+
+- The supplied v0.4 draft said no single submission beat the synthesized result and that the winning diagram came out of the comparison. Treat that as unverified. The publication record bounds the synthesis language and asserts no overall Council winner.
+- The other assistant's recheck (E006) listed a different set of v0.4 section headings as required fixes. That fits how two sets of sections came to sit on the page (inferred). It also flagged a real contradiction about whether scoring belonged to v0.4 or v0.5.
+
 Safe wording for the Model Council point: the work was done by hand. Do not say first, before, or did not exist.
 
 Website commits in `OKHP3/overkill-hill`, confirmed present 2026-12-29: `f509590e`, `3ca99b4d`, `1751ae98`, `c63bcd19`, `44815d94`, and `1ed17e9a` (Final Cut).
@@ -143,7 +153,7 @@ The word counts and the Model Council dates come from the earlier capture and we
 | A reader can explain the objective without the source platform | pass | Introduction and synopsis |
 | Decisions and consequential rationale are recoverable | pass | Decisions section |
 | Current state and next action are unambiguous | pass | Actionable handoff |
-| Retained assets are available or missing assets are explicitly cataloged | pass | E001 to E004 |
+| Retained assets are available or missing assets are explicitly cataloged | pass | E001 to E007 |
 | No source account, thread, project, canvas, or connector is a runtime dependency | pass | Methods are written out here |
 
 - **Overall source-independence result:** pass
@@ -151,8 +161,8 @@ The word counts and the Model Council dates come from the earlier capture and we
 
 ## Provenance and retention
 
-- **Capture boundary:** the V0.4 ROY Diagramming chat, 2026-05-15 to 2026-05-18, plus the December capture turns
+- **Capture boundary:** the V0.4 ROY Diagramming chat, 2026-05-15 to 2026-05-18, plus the December capture turns and its four attachments
 - **Completeness:** partial
 - **Source time context:** 2026-05-15 to 2026-05-18, Central
 - **Retention decision:** redacted
-- **Source caveats:** truncated long turns, attachments not opened, older tool results cleared from the source chat
+- **Source caveats:** truncated long turns, older tool results cleared from the source chat
