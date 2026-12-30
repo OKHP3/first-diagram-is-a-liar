@@ -102,6 +102,8 @@ Speaker roles came from structured fields. Assistant turns T006, T016, T018, T02
 
 ## Actionable handoff
 
+> Updated 2026-12-30: the live pages have since been read. Several items below are resolved or changed. See the [companion record](council-page-standard-voice-locks-and-provenance.md), which also shows that much of the pages' model-voiced text was written by Claude.
+
 - **Current state:** As of 2026-05-20 the last audit reported open defects. No later turn confirms they were fixed, and the live pages were not re-checked for this extract.
 - **Resume point:** Fetch the five pages fresh and re-run the section matrix before changing anything.
 - **Required context:** This extract plus access to the five Notion pages.
