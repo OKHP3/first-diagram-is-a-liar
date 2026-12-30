@@ -58,6 +58,10 @@ Project pages explain purpose and boundaries; application links open the working
 surfaces; upstream repositories provide source and contribution routes. Links
 and topic tags identify resources, not endorsements or universal compatibility.
 
+The [Mermaid ecosystem source review](docs/mermaid-repository-review/mermaid-ecosystem-source-review-across-eight-repositories.md)
+connects the case study's process, styling, publishing and skill decisions to eight
+pinned repositories and records how to verify their boundaries.
+
 #OverKillHill #SkillzForge #MermaidThemeBuilder #BPMNForMermaid #Mermaid #AgentSkills #Replit #Notion #ProcessImprovement #VisualCommunication
 
 ## Diagram rounds and evidence

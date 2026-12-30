@@ -1,0 +1,682 @@
+[
+  {
+    "repository": "OKHP3/first-diagram-is-a-liar",
+    "branch": "main",
+    "commit": "b49656a9dd6f4183d590e9b3f14dfcd1789e5f7a",
+    "date": "2026-12-29T00:10:36-06:00",
+    "entries": 877,
+    "uniqueBlobs": 828,
+    "blobBytesAcrossPaths": 128025411,
+    "utf8LinesAcrossPaths": 86827,
+    "byPayload": {
+      "text": 820,
+      "binary": 57
+    },
+    "byFamily": {
+      "implementation-or-config": 195,
+      "documentation": 314,
+      "skill-contract": 96,
+      "validation": 200,
+      "automation": 6,
+      "asset": 65,
+      "generated-or-lock": 1
+    },
+    "byRoot": {
+      "(root)": {
+        "text": 19
+      },
+      ".agents": {
+        "text": 553
+      },
+      ".github": {
+        "text": 6
+      },
+      "archive": {
+        "text": 91,
+        "binary": 43
+      },
+      "docs": {
+        "text": 66
+      },
+      "projects": {
+        "text": 1
+      },
+      "public": {
+        "text": 12,
+        "binary": 11
+      },
+      "screenshots": {
+        "binary": 1
+      },
+      "scripts": {
+        "text": 50,
+        "binary": 2
+      },
+      "skills": {
+        "text": 9
+      },
+      "src": {
+        "text": 13
+      }
+    },
+    "signalCounts": {
+      "extraction": 213,
+      "styling": 42,
+      "notation": 65,
+      "process": 23,
+      "measurement": 54,
+      "delivering": 18,
+      "rendering": 3
+    },
+    "ledger": "first-diagram-is-a-liar-coverage.tsv",
+    "ledgerSha256": "8ce89284a475e2616aa55dce2546f998dd4a1b36de839a1b7b90065b089f400e"
+  },
+  {
+    "repository": "OKHP3/skillz",
+    "branch": "main",
+    "commit": "11416c4355c2aaf77aa586fbbbdc8a5789c670ff",
+    "date": "2026-12-29T00:30:45-06:00",
+    "entries": 4948,
+    "uniqueBlobs": 4297,
+    "blobBytesAcrossPaths": 45760392,
+    "utf8LinesAcrossPaths": 543960,
+    "byPayload": {
+      "text": 4916,
+      "binary": 31,
+      "symlink": 1
+    },
+    "byFamily": {
+      "documentation": 1371,
+      "validation": 1555,
+      "implementation-or-config": 1426,
+      "skill-contract": 535,
+      "automation": 19,
+      "asset": 33,
+      "generated-or-lock": 9
+    },
+    "byRoot": {
+      "(root)": {
+        "text": 18
+      },
+      ".agents": {
+        "text": 506
+      },
+      ".claude-plugin": {
+        "text": 1
+      },
+      ".github": {
+        "text": 21
+      },
+      "abrahamic": {
+        "text": 116
+      },
+      "agent-foundry": {
+        "text": 23
+      },
+      "artifacts": {
+        "text": 622,
+        "binary": 28
+      },
+      "askjamie": {
+        "text": 38
+      },
+      "brand-styles": {
+        "text": 3
+      },
+      "career-canon": {
+        "text": 362
+      },
+      "community": {
+        "text": 548
+      },
+      "context-extraction": {
+        "text": 128
+      },
+      "copilot": {
+        "text": 140
+      },
+      "dispatch-desk": {
+        "text": 36
+      },
+      "docs": {
+        "text": 456,
+        "binary": 2,
+        "symlink": 1
+      },
+      "glee-fully": {
+        "text": 40
+      },
+      "knowledge-operations": {
+        "text": 52
+      },
+      "language-mediation": {
+        "text": 80
+      },
+      "lib": {
+        "text": 20
+      },
+      "lifetrkr": {
+        "text": 45
+      },
+      "mermaid": {
+        "text": 90,
+        "binary": 1
+      },
+      "murderbird": {
+        "text": 11
+      },
+      "notion": {
+        "text": 51
+      },
+      "openclaw": {
+        "text": 13
+      },
+      "outcome-modeling": {
+        "text": 43
+      },
+      "process-capture": {
+        "text": 217
+      },
+      "red-teaming": {
+        "text": 49
+      },
+      "refolddec": {
+        "text": 2
+      },
+      "replit": {
+        "text": 63
+      },
+      "scripts": {
+        "text": 22
+      },
+      "skills": {
+        "text": 9
+      },
+      "social-posting": {
+        "text": 596
+      },
+      "software-reclamation": {
+        "text": 32
+      },
+      "universal": {
+        "text": 463
+      }
+    },
+    "signalCounts": {
+      "extraction": 1244,
+      "delivering": 37,
+      "notation": 303,
+      "process": 81,
+      "styling": 74,
+      "measurement": 34
+    },
+    "ledger": "skillz-coverage.tsv",
+    "ledgerSha256": "1888643d1589a14df4b08dd42030316d3c504eaeff3eb7991ef19b202b8e8541"
+  },
+  {
+    "repository": "OKHP3/mermaid-diagram-bpmn",
+    "branch": "main",
+    "commit": "1bec81ca41e1f5cd213bff99ce553129242828a9",
+    "date": "2026-12-29T22:14:05-06:00",
+    "entries": 1266,
+    "uniqueBlobs": 1101,
+    "blobBytesAcrossPaths": 18501989,
+    "utf8LinesAcrossPaths": 184911,
+    "byPayload": {
+      "text": 1239,
+      "binary": 27
+    },
+    "byFamily": {
+      "implementation-or-config": 454,
+      "documentation": 326,
+      "validation": 366,
+      "skill-contract": 68,
+      "automation": 10,
+      "asset": 38,
+      "generated-or-lock": 4
+    },
+    "byRoot": {
+      "(root)": {
+        "text": 23
+      },
+      ".agents": {
+        "text": 449
+      },
+      ".github": {
+        "text": 10
+      },
+      "app": {
+        "text": 302,
+        "binary": 27
+      },
+      "artifacts": {
+        "text": 6
+      },
+      "brand-styles": {
+        "text": 3
+      },
+      "context": {
+        "text": 9
+      },
+      "docs": {
+        "text": 79
+      },
+      "evals": {
+        "text": 24
+      },
+      "fixtures": {
+        "text": 3
+      },
+      "lib": {
+        "text": 17
+      },
+      "scripts": {
+        "text": 71
+      },
+      "skills": {
+        "text": 242
+      },
+      "standards": {
+        "text": 1
+      }
+    },
+    "signalCounts": {
+      "notation": 171,
+      "extraction": 266,
+      "process": 314,
+      "measurement": 51,
+      "delivering": 23,
+      "rendering": 51,
+      "styling": 14
+    },
+    "ledger": "mermaid-diagram-bpmn-coverage.tsv",
+    "ledgerSha256": "d1b17a7893d2cc567217add3adc3505041c5c5ab6100fb9f36afd07c651bfe2b"
+  },
+  {
+    "repository": "OKHP3/mermaid-theme-builder",
+    "branch": "main",
+    "commit": "5c262ebbaa9ee52aea6a97ddddd6be022ffe0d8a",
+    "date": "2026-12-29T00:22:33-06:00",
+    "entries": 1147,
+    "uniqueBlobs": 1111,
+    "blobBytesAcrossPaths": 12639040,
+    "utf8LinesAcrossPaths": 178698,
+    "byPayload": {
+      "text": 1112,
+      "binary": 35
+    },
+    "byFamily": {
+      "implementation-or-config": 421,
+      "documentation": 293,
+      "validation": 318,
+      "skill-contract": 60,
+      "asset": 38,
+      "automation": 12,
+      "generated-or-lock": 5
+    },
+    "byRoot": {
+      "(root)": {
+        "text": 30
+      },
+      ".agents": {
+        "text": 428
+      },
+      ".canvas": {
+        "binary": 1
+      },
+      ".github": {
+        "text": 13
+      },
+      "artifacts": {
+        "text": 75,
+        "binary": 1
+      },
+      "brand-styles": {
+        "text": 4
+      },
+      "docs": {
+        "text": 63,
+        "binary": 21
+      },
+      "e2e": {
+        "text": 49
+      },
+      "examples": {
+        "text": 76
+      },
+      "public": {
+        "binary": 11,
+        "text": 12
+      },
+      "scripts": {
+        "text": 32
+      },
+      "skills": {
+        "text": 89,
+        "binary": 1
+      },
+      "src": {
+        "text": 239
+      },
+      "standards": {
+        "text": 2
+      }
+    },
+    "signalCounts": {
+      "styling": 201,
+      "notation": 151,
+      "extraction": 144,
+      "process": 55,
+      "measurement": 11,
+      "delivering": 16,
+      "rendering": 37
+    },
+    "ledger": "mermaid-theme-builder-coverage.tsv",
+    "ledgerSha256": "c21a2d2e97745de412051910b003e83918d39339085b05e81663260613da3623"
+  },
+  {
+    "repository": "mermaid-js/mermaid",
+    "branch": "develop",
+    "commit": "8816152368322bfe6c617ceeafe4269b9c83e7ee",
+    "date": "2026-12-28T20:07:57+05:30",
+    "entries": 17427,
+    "uniqueBlobs": 16624,
+    "blobBytesAcrossPaths": 234225947,
+    "utf8LinesAcrossPaths": 1798221,
+    "byPayload": {
+      "text": 17381,
+      "binary": 46
+    },
+    "byFamily": {
+      "skill-contract": 6,
+      "documentation": 2204,
+      "implementation-or-config": 11002,
+      "automation": 42,
+      "validation": 3159,
+      "asset": 46,
+      "generated-or-lock": 968
+    },
+    "byRoot": {
+      "(root)": {
+        "text": 32
+      },
+      ".agents": {
+        "text": 8
+      },
+      ".changeset": {
+        "text": 13
+      },
+      ".claude": {
+        "text": 4
+      },
+      ".cspell": {
+        "text": 7
+      },
+      ".fallow-baseline": {
+        "text": 3
+      },
+      ".github": {
+        "text": 42
+      },
+      ".husky": {
+        "text": 2
+      },
+      ".vscode": {
+        "text": 2
+      },
+      "dev-diagrams": {
+        "text": 344
+      },
+      "docs": {
+        "text": 3
+      },
+      "e2e": {
+        "text": 4241,
+        "binary": 1
+      },
+      "img": {
+        "binary": 10,
+        "text": 1
+      },
+      "packages": {
+        "text": 11261,
+        "binary": 35
+      },
+      "patches": {
+        "text": 1
+      },
+      "scripts": {
+        "text": 1
+      },
+      "tools": {
+        "text": 402
+      },
+      "v13": {
+        "text": 1014
+      }
+    },
+    "signalCounts": {
+      "extraction": 248,
+      "notation": 3745,
+      "measurement": 903,
+      "process": 619,
+      "styling": 1775,
+      "rendering": 423,
+      "delivering": 88
+    },
+    "ledger": "mermaid-coverage.tsv",
+    "ledgerSha256": "0ad229a5a851bfe731e4d5ec909d50bd2b9f1c5fc641283ef704c029d8fee893"
+  },
+  {
+    "repository": "mermaid-js/zenuml-core",
+    "branch": "main",
+    "commit": "14fce97e267a3e2e6b5c51949f0f85b35ed1bbe2",
+    "date": "2026-12-24T23:18:35+11:00",
+    "entries": 2185,
+    "uniqueBlobs": 2162,
+    "blobBytesAcrossPaths": 26351787,
+    "utf8LinesAcrossPaths": 238790,
+    "byPayload": {
+      "symlink": 2,
+      "text": 1817,
+      "binary": 366
+    },
+    "byFamily": {
+      "implementation-or-config": 460,
+      "documentation": 123,
+      "skill-contract": 13,
+      "automation": 8,
+      "validation": 698,
+      "asset": 883
+    },
+    "byRoot": {
+      "(root)": {
+        "text": 46
+      },
+      ".agents": {
+        "symlink": 1
+      },
+      ".changeset": {
+        "text": 2
+      },
+      ".claude": {
+        "text": 43,
+        "binary": 2
+      },
+      ".codex": {
+        "symlink": 1
+      },
+      ".devcontainer": {
+        "text": 1
+      },
+      ".github": {
+        "text": 8
+      },
+      ".kiro": {
+        "text": 6
+      },
+      ".specify": {
+        "text": 10
+      },
+      ".storybook": {
+        "text": 2
+      },
+      "Integration": {
+        "text": 1
+      },
+      "antlr": {
+        "binary": 1
+      },
+      "api": {
+        "text": 2
+      },
+      "apps": {
+        "text": 25
+      },
+      "cli": {
+        "text": 10
+      },
+      "docs": {
+        "text": 84,
+        "binary": 151
+      },
+      "e2e": {
+        "text": 30
+      },
+      "experiments": {
+        "text": 24
+      },
+      "pages-redirect": {
+        "text": 2
+      },
+      "public": {
+        "text": 9,
+        "binary": 2
+      },
+      "scripts": {
+        "text": 90
+      },
+      "skills": {
+        "text": 3
+      },
+      "src": {
+        "text": 909,
+        "binary": 3
+      },
+      "test": {
+        "binary": 6,
+        "text": 419
+      },
+      "tests": {
+        "text": 80,
+        "binary": 198
+      },
+      "website": {
+        "text": 11,
+        "binary": 3
+      }
+    },
+    "signalCounts": {
+      "delivering": 10,
+      "extraction": 11,
+      "notation": 281,
+      "rendering": 6
+    },
+    "ledger": "zenuml-core-coverage.tsv",
+    "ledgerSha256": "1a95a9e7d29eef9fad02f6e9542812b98604e7c0b8d075bd9d7407795f3099c3"
+  },
+  {
+    "repository": "mermaid-js/mermaid-live-editor",
+    "branch": "develop",
+    "commit": "62b0086b2498c698fd4f88499d08df190e503222",
+    "date": "2026-12-29T07:10:37Z",
+    "entries": 248,
+    "uniqueBlobs": 247,
+    "blobBytesAcrossPaths": 1613277,
+    "utf8LinesAcrossPaths": 21204,
+    "byPayload": {
+      "text": 244,
+      "binary": 4
+    },
+    "byFamily": {
+      "implementation-or-config": 169,
+      "automation": 12,
+      "validation": 48,
+      "documentation": 6,
+      "generated-or-lock": 1,
+      "asset": 12
+    },
+    "byRoot": {
+      "(root)": {
+        "text": 28
+      },
+      ".github": {
+        "text": 14
+      },
+      ".husky": {
+        "text": 2
+      },
+      ".vscode": {
+        "text": 3
+      },
+      "bin": {
+        "text": 3
+      },
+      "src": {
+        "text": 162
+      },
+      "static": {
+        "text": 14,
+        "binary": 4
+      },
+      "tests": {
+        "text": 18
+      }
+    },
+    "signalCounts": {
+      "delivering": 1,
+      "extraction": 1,
+      "notation": 20,
+      "process": 6,
+      "styling": 6,
+      "rendering": 3
+    },
+    "ledger": "mermaid-live-editor-coverage.tsv",
+    "ledgerSha256": "5a4101f9b34e89c23704db4290df0d13e1742578bccf613231075332e3b36115"
+  },
+  {
+    "repository": "mermaid-js/mermaid-bot",
+    "branch": "main",
+    "commit": "1bd73755119d66fb5a3393aff949b796d6241038",
+    "date": "2023-03-31T11:32:13+05:30",
+    "entries": 20,
+    "uniqueBlobs": 20,
+    "blobBytesAcrossPaths": 546437,
+    "utf8LinesAcrossPaths": 14538,
+    "byPayload": {
+      "text": 20
+    },
+    "byFamily": {
+      "implementation-or-config": 13,
+      "documentation": 3,
+      "generated-or-lock": 1,
+      "validation": 3
+    },
+    "byRoot": {
+      "(root)": {
+        "text": 14
+      },
+      "src": {
+        "text": 3
+      },
+      "test": {
+        "text": 3
+      }
+    },
+    "signalCounts": {
+      "notation": 1
+    },
+    "ledger": "mermaid-bot-coverage.tsv",
+    "ledgerSha256": "f2c28f9294637bcae062f4870dd6d5e756e7a5fbae2fb59440cdd8640e04b8e8"
+  }
+]
