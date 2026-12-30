@@ -34,8 +34,10 @@ This May 2026 conversation turned the v0.5 release of The First Diagram Is Usual
 
 | Material class | Assessed | Retained | Compressed | Omitted with reason | Missing or unavailable | Notes |
 |---|---:|---:|---:|---:|---:|---|
-| Messages | 14 | 13 | 0 | 0 | 0 | The other message carried only an attached filing prompt, which is instruction, not content |
-| Rich elements | 1 attachment | 0 | 0 | 1 | 0 | The filing prompt holds private workspace links |
+| Messages | 14 | 3 | 10 | 1 | 0 | Individually: the teaser format, length and hook turns (10, 11) and the filing outcome (13). The attached filing prompt (12) is instruction, not content |
+| Rich elements | 3 | 1 | 1 | 1 | 0 | Element ledger below |
+| Decisions and alternatives | 5 | 5 | 0 | 0 | 0 | Four decided, one rejected option |
+| Reusable assets | 4 | 4 | 0 | 0 | 0 | Anatomy, cadence, review checks, hook check |
 
 ## Source synopsis
 
@@ -43,7 +45,29 @@ Jamie opened with v0.4 done and v0.5 next, and raised whether to acknowledge Mer
 
 The assistant found that the v0.5.1 to v0.5.5 pages were thread records with interview answers, not finished posts. At Jamie's request it then moved older v1.0 material into the v0.5.x, v0.6 and v0.7 planning pages (assistant-reported; the edits were not re-verified for this extract). Jamie expected the series to run two to three weeks and to draw more engagement than any other part of the campaign (stated, a forecast, never measured here).
 
-Jamie then set the format: posts kept well under the 3,000-character cap, a hook up front, what came before and what comes next, and a deep link to that model's full interview on the website, like a broadcaster teasing a long sit-down interview.
+### What the draft review found (assistant assessment, turn 1)
+
+- The five interview voices read as distinct, and the close worked as three parts: where the models converge, where they disagree, what none of them solved.
+- Perplexity's objection to the synthesized "best of" diagram deserved its own beat in the cross-model summary.
+- The "meaning compression ratio" coinage went in unchallenged. The assistant suggested probing it in a later post.
+- The LinkedIn opening was accurate but passive; lead with the unexpected finding instead.
+- Before publishing, check the interview text against the platform thread logs. The conversation does not record that check being run.
+
+### Cadence and order (proposals, turn 5)
+
+Seven posts (an opener, five models, a closer): about 3.5 weeks at two a week, about 2.5 at three. Put the website update up before the first post, and consider a gap before v0.6. The order opened with the metric-setter, moved through skepticism and technical credibility to the reducer, and saved the Round 2 top performer for last. Jamie was asked for a posting frequency and did not give one here.
+
+### Where the older material went (assistant-reported, turns 6-7)
+
+| v1.0 material | Destination planning page |
+|---|---|
+| Five extended model interviews | v0.5.1 to v0.5.5 |
+| Notion's self-interview | v0.6 |
+| Council playbook, scoring rubric, round winner calls, diagram links, next experiments | v0.5.6 closer |
+
+The v1.0 page was left unchanged as an archive. Nothing covered Replit, so v0.7 stayed a stub at that point.
+
+Jamie then set the format: posts kept well under the 3,000-character cap, a hook up front, what came before and what comes next, and a deep link to that model's full interview on the website, like a broadcaster teasing a long sit-down interview. In Jamie's words, the post is "the commercial before a sit down" built from "the tastiest bits".
 
 ## Turn ledger
 
@@ -89,12 +113,14 @@ The export carries no tool results, so what the assistant read or changed is rep
 
 Target length: 1,300 to 1,800 characters.
 
+The proposed section links were named per model (for example `#interview-copilot`), which would also let site analytics show which model drew the most readers. A link in the post body conflicts with the common advice to put external links in the first comment. The September v0.5 post kept its article link in the body, so decide this again before any reuse.
+
 ### Length figures, rechecked 2026-12-30
 
 - [AuthoredUp](https://authoredup.com/blog/linkedin-character-limit) reports, from 372,126 personal-profile posts (September 2025 to February 2026), a sweet spot of 1,301 to 2,500 characters with 27% higher engagement than posts under 400 characters, and a cut of about 210 characters on desktop and 140 on mobile. The same page says a second check against each author's usual reach shrank the gaps between lengths to a few percent. The original conversation did not mention that caveat.
 - The 3,000-character cap was attributed in the conversation to LinkedIn Help. That page could not be fetched on this pass, so treat the citation as unre-verified.
 
-### Hook candidates checked against the public archive
+### Hook candidates checked against their sources
 
 The conversation called all five "verbatim". They are not all exact.
 
@@ -107,6 +133,10 @@ The conversation called all five "verbatim". They are not all exact.
 | Gemini | "Claude built a masterpiece. I built a machine." | Punctuation changed: the source uses a semicolon |
 
 The [v0.5 catch-up release packet](https://github.com/OKHP3/first-diagram-is-a-liar/blob/main/docs/linkedin/catch-up/v0.5-release.md) states that the published interview summaries are paraphrased composites, not verbatim transcripts. Do not publish these hooks as quotes without that framing.
+
+Four of the source lines are in the [archived editorial intent export](https://github.com/OKHP3/first-diagram-is-a-liar/blob/main/archive/legacy-exports/editorial-intent.txt). The Perplexity line was traced only to a private planning page.
+
+**Authorship:** the Copilot line comes from the Copilot extended interview, which the [council page authorship record](council-page-standard-voice-locks-and-provenance.md) says Claude wrote. Do not attribute it to Copilot. Check the other four against that record too before quoting them as a model's own words.
 
 ## Decisions and rationale
 
@@ -155,3 +185,6 @@ The teaser post anatomy, the length target and the hook check above. The method 
 - **Completeness:** complete for the messages; tool results from the original run were not available.
 - **Source time context:** 2026-05-16 to 2026-05-17, with a filing request on 2026-12-24.
 - **Retention decision:** public-safe after redaction.
+- **Claude capture method:** stored chat messages read through the project's chat reader, none marked truncated. Speaker roles come from that reader's labels.
+- **Project context:** not supplied. Project instructions and knowledge files from May are unknown.
+- **Artifact status:** no Claude artifact in the chat. One attachment (the filing prompt) was opened and not carried. Tool output and the pages the assistant read or edited were not supplied.
