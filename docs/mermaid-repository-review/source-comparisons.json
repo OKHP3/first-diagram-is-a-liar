@@ -1,0 +1,450 @@
+{
+  "scope": "Pinned sources in coverage.json. Raw Git blob bytes and modes. No working-tree normalization.",
+  "sharedSkillPackages": {
+    "okhp3-as-is-process-capture": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 10,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-bpmn-recoverability-audit": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 12,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-bpmn-to-process-narrative": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 7,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": [
+        "SKILL.md",
+        "scripts/bpmn-beta-reader.mjs",
+        "scripts/reverse-bpmn-beta.mjs"
+      ]
+    },
+    "okhp3-decision-model-authoring": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 10,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-elicitation-interviews": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 6,
+      "onlyProject": [
+        "assets/fixtures/interview-pir.yaml",
+        "evals/evals.json",
+        "references/ambiguity-open-questions-template.md",
+        "references/process-capture-interview-prompt.md",
+        "scripts/interview-roles.mjs",
+        "tests/role-interviews.test.mjs"
+      ],
+      "onlySkillz": [],
+      "different": [
+        "README.md",
+        "SKILL.md",
+        "scripts/generate-question-plan.mjs",
+        "tests/validate-skill.test.mjs"
+      ]
+    },
+    "okhp3-future-state-change-strategy": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 10,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-process-gap-exception-analysis": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 9,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": [
+        "SKILL.md"
+      ]
+    },
+    "okhp3-process-intake-and-scope": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 9,
+      "onlyProject": [
+        "assets/fixtures/intake-tool-sketch.yaml",
+        "evals/evals.json",
+        "references/visual-intake.md",
+        "tests/visual-intake.test.mjs"
+      ],
+      "onlySkillz": [],
+      "different": [
+        "README.md",
+        "SKILL.md",
+        "references/pir-schema.md"
+      ]
+    },
+    "okhp3-process-measures-controls": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 11,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-process-narrative-authoring": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 7,
+      "onlyProject": [
+        "tests/process-box.test.mjs",
+        "tests/publication-questions.test.mjs",
+        "tests/step-stories.test.mjs"
+      ],
+      "onlySkillz": [],
+      "different": [
+        "SKILL.md",
+        "assets/fixtures/pns-example.yaml",
+        "references/pns-schema.md",
+        "scripts/score-pns-quality.mjs",
+        "scripts/validate-pns.mjs"
+      ]
+    },
+    "okhp3-process-validation-scoring": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 11,
+      "onlyProject": [
+        "tests/process-box.test.mjs"
+      ],
+      "onlySkillz": [],
+      "different": [
+        "SKILL.md",
+        "references/validation-rules.md",
+        "scripts/bpmn-beta-reader.mjs",
+        "scripts/run-validation-suite.mjs",
+        "scripts/score-pns-quality.mjs",
+        "scripts/validate-pns.mjs"
+      ]
+    },
+    "okhp3-publication-handoff-packaging": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 11,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-raci-governance-matrix": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 10,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-recurring-task-capture": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 7,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-sipoc-generation": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 10,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-sop-work-instructions": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 7,
+      "onlyProject": [
+        "assets/fixtures/process-story-example.md",
+        "scripts/generate-story-page.mjs",
+        "tests/story-page.test.mjs"
+      ],
+      "onlySkillz": [],
+      "different": [
+        "README.md",
+        "SKILL.md",
+        "scripts/generate-sop.mjs"
+      ]
+    },
+    "okhp3-stakeholder-and-role-mapping": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 10,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-visual-process-modeling": {
+      "package": "mermaid-diagram-bpmn",
+      "same": 7,
+      "onlyProject": [
+        "evals/evals.json",
+        "references/bpmn-file-exchange.md",
+        "references/diagram-readiness-checklist.md",
+        "references/mermaid-diagram-type-picker-prompt.md",
+        "scripts/bpmn-exchange.mjs"
+      ],
+      "onlySkillz": [],
+      "different": [
+        "README.md",
+        "SKILL.md",
+        "references/bpmn-beta-syntax.md",
+        "scripts/bpmn-beta-reader.mjs",
+        "scripts/lint-process-model.mjs",
+        "tests/validate-skill.test.mjs"
+      ]
+    },
+    "okhp3-mermaid-architecture": {
+      "package": "mermaid-theme-builder",
+      "same": 5,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-mermaid-bpmn": {
+      "package": "mermaid-theme-builder",
+      "same": 10,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-mermaid-core": {
+      "package": "mermaid-theme-builder",
+      "same": 8,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-mermaid-data": {
+      "package": "mermaid-theme-builder",
+      "same": 4,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-mermaid-governance": {
+      "package": "mermaid-theme-builder",
+      "same": 2,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": [
+        "SKILL.md"
+      ]
+    },
+    "okhp3-mermaid-publish": {
+      "package": "mermaid-theme-builder",
+      "same": 9,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-mermaid-repair": {
+      "package": "mermaid-theme-builder",
+      "same": 3,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-mermaid-theme-builder": {
+      "package": "mermaid-theme-builder",
+      "same": 33,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    },
+    "okhp3-mermaid-update": {
+      "package": "mermaid-theme-builder",
+      "same": 3,
+      "onlyProject": [],
+      "onlySkillz": [],
+      "different": []
+    }
+  },
+  "zenUmlPortInputs": {
+    "src/svg/buildParticipantGeometry.ts": "different",
+    "src/svg/svgConstants.ts": "different",
+    "src/svg/components/group.ts": "different",
+    "src/svg/components/divider.ts": "different",
+    "src/svg/components/return.ts": "different",
+    "src/positioning/Anchor2.ts": "different",
+    "src/svg/buildStatementGeometry.ts": "different",
+    "src/svg/walkStatements.ts": "different",
+    "src/positioning/vertical/LayoutMetrics.ts": "absent",
+    "src/positioning/Coordinates.ts": "different",
+    "src/positioning/WidthProviderFunc.ts": "different",
+    "src/positioning/VerticalCoordinates.ts": "absent",
+    "src/svg/computeReturnDebt.ts": "absent",
+    "src/svg/buildGeometry.ts": "different",
+    "src/svg/buildCallGeometry.ts": "absent",
+    "src/svg/buildCreationGeometry.ts": "absent",
+    "src/svg/buildFragmentGeometry.ts": "absent",
+    "src/positioning/FrameBorder.ts": "different",
+    "src/parser/FrameBuilder.ts": "different",
+    "src/svg/components/message.ts": "different",
+    "src/svg/components/creation.ts": "different",
+    "src/svg/components/numbering.ts": "same",
+    "src/positioning/vertical/vm/AsyncMessageStatementVM.ts": "absent",
+    "src/positioning/vertical/vm/BlockVM.ts": "absent",
+    "src/positioning/vertical/vm/CreationStatementVM.ts": "absent",
+    "src/positioning/vertical/vm/DividerStatementVM.ts": "absent",
+    "src/positioning/vertical/vm/EmptyStatementVM.ts": "absent",
+    "src/positioning/vertical/vm/FragmentAltVM.ts": "absent",
+    "src/positioning/vertical/vm/FragmentRefVM.ts": "absent",
+    "src/positioning/vertical/vm/FragmentSingleBlockVM.ts": "absent",
+    "src/positioning/vertical/vm/FragmentTryCatchVM.ts": "absent",
+    "src/positioning/vertical/vm/NodeVM.ts": "absent",
+    "src/positioning/vertical/vm/ReturnStatementVM.ts": "absent",
+    "src/positioning/vertical/vm/StatementVM.ts": "absent",
+    "src/positioning/vertical/vm/SyncMessageStatementVM.ts": "absent",
+    "src/positioning/vertical/vm/createStatementVM.ts": "absent",
+    "src/positioning/vertical/vm/types.ts": "absent",
+    "src/positioning/FragmentHeaderWidth.ts": "different",
+    "src/positioning/FragmentGuardWidth.ts": "same",
+    "src/svg/components/participant.ts": "different",
+    "src/svg/components/fragment.ts": "different",
+    "src/svg/components/occurrence.ts": "different",
+    "src/assets/actor.svg": "same",
+    "src/assets/database.svg": "same",
+    "src/parser/MessageCollector.ts": "absent",
+    "src/components/DiagramFrame/SeqDiagram/WidthOfContext.ts": "different",
+    "src/assets/Robustness_Diagram_Boundary.svg": "same",
+    "src/assets/Robustness_Diagram_Control.svg": "same",
+    "src/assets/Robustness_Diagram_Entity.svg": "same",
+    "src/components/DiagramFrame/Tutorial/IconKeys.ts": "same",
+    "src/parser/OrderedParticipants.ts": "different",
+    "src/positioning/LocalParticipants.ts": "different",
+    "src/utils/StringUtil.ts": "different",
+    "src/utils/Color.ts": "same",
+    "src/svg/components/comment.ts": "different"
+  },
+  "capturedV12ParseOutcomes": {
+    "packages/conformance/captured/v12/agentflow.jsonl": {
+      "True": 4620,
+      "False": 2949
+    },
+    "packages/conformance/captured/v12/architecture.jsonl": {
+      "False": 2860,
+      "True": 702
+    },
+    "packages/conformance/captured/v12/block.jsonl": {
+      "False": 1361,
+      "True": 5964
+    },
+    "packages/conformance/captured/v12/c4.jsonl": {
+      "True": 4551,
+      "False": 4117
+    },
+    "packages/conformance/captured/v12/class.jsonl": {
+      "True": 1870,
+      "False": 202
+    },
+    "packages/conformance/captured/v12/cynefin.jsonl": {
+      "True": 3174,
+      "False": 2923
+    },
+    "packages/conformance/captured/v12/er.jsonl": {
+      "True": 4496,
+      "False": 564
+    },
+    "packages/conformance/captured/v12/eventmodeling.jsonl": {
+      "False": 1536,
+      "True": 1912
+    },
+    "packages/conformance/captured/v12/flowchart.jsonl": {
+      "True": 3893,
+      "False": 1404
+    },
+    "packages/conformance/captured/v12/gantt.jsonl": {
+      "False": 1964,
+      "True": 5033
+    },
+    "packages/conformance/captured/v12/gitgraph.jsonl": {
+      "False": 2528,
+      "True": 1740
+    },
+    "packages/conformance/captured/v12/info.jsonl": {
+      "False": 491,
+      "True": 1503
+    },
+    "packages/conformance/captured/v12/ishikawa.jsonl": {
+      "True": 4283,
+      "False": 951
+    },
+    "packages/conformance/captured/v12/journey.jsonl": {
+      "False": 934,
+      "True": 2201
+    },
+    "packages/conformance/captured/v12/kanban.jsonl": {
+      "True": 2959,
+      "False": 3197
+    },
+    "packages/conformance/captured/v12/mindmap.jsonl": {
+      "False": 3337,
+      "True": 1399
+    },
+    "packages/conformance/captured/v12/packet.jsonl": {
+      "False": 2040,
+      "True": 996
+    },
+    "packages/conformance/captured/v12/pie.jsonl": {
+      "False": 232,
+      "True": 2797
+    },
+    "packages/conformance/captured/v12/quadrant.jsonl": {
+      "False": 2026,
+      "True": 1362
+    },
+    "packages/conformance/captured/v12/radar.jsonl": {
+      "False": 1588,
+      "True": 1817
+    },
+    "packages/conformance/captured/v12/railroad.jsonl": {
+      "False": 5614,
+      "True": 6298
+    },
+    "packages/conformance/captured/v12/requirement.jsonl": {
+      "False": 2275,
+      "True": 4093
+    },
+    "packages/conformance/captured/v12/sankey.jsonl": {
+      "False": 833,
+      "True": 4471
+    },
+    "packages/conformance/captured/v12/sequence.jsonl": {
+      "True": 3368,
+      "False": 1935
+    },
+    "packages/conformance/captured/v12/state.jsonl": {
+      "True": 2578,
+      "False": 578
+    },
+    "packages/conformance/captured/v12/timeline.jsonl": {
+      "False": 1830,
+      "True": 1861
+    },
+    "packages/conformance/captured/v12/treeView.jsonl": {
+      "True": 3271,
+      "False": 432
+    },
+    "packages/conformance/captured/v12/treemap.jsonl": {
+      "False": 331,
+      "True": 3210
+    },
+    "packages/conformance/captured/v12/usecase.jsonl": {
+      "False": 1047,
+      "True": 1184
+    },
+    "packages/conformance/captured/v12/venn.jsonl": {
+      "False": 3890,
+      "True": 3735
+    },
+    "packages/conformance/captured/v12/wardley.jsonl": {
+      "False": 1609,
+      "True": 2032
+    },
+    "packages/conformance/captured/v12/xychart.jsonl": {
+      "False": 4399,
+      "True": 4161
+    }
+  }
+}

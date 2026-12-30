@@ -9,7 +9,7 @@ requested_extraction_depth: "comprehensive"
 source_title: "Eight public Mermaid ecosystem repository snapshots"
 source_date: "2026-12-29"
 source_time_context: "America/Chicago"
-source_locator: "not supplied"
+source_locator: "coverage.json"
 retention_decision: "public-safe"
 source_independence: "pass"
 generated_at: "2026-12-30T05:01:03Z"
@@ -20,6 +20,8 @@ artifact_type: thread-context-extract
 # Mermaid ecosystem source review
 
 ## Introduction
+
+**[Can you reach the correction?](testing-mermaid-diagrams-against-claims-they-make.md)** Try the missing-branch exercise, compare two purchase decisions and inspect the local parser results for 6,114 diagram files.
 
 This research companion to the First Diagram case connects the article and tutorial, process capture, theme tooling, skill distribution, and the upstream implementations they depend on. It records how to reuse each part while retaining process evidence and diagram meaning. The detailed extracts and path ledgers expand the independent [portfolio evidence map](https://github.com/OKHP3/overkill-hill/blob/07a76f4bdb0bde2a61d665feaa26884381a5486c/docs/mermaid-repository-evidence-map.md), which summarizes the same pins. The [ReFolDec family map](https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map) retains the portfolio-wide map.
 
