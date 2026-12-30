@@ -185,3 +185,6 @@ The teaser post anatomy, the length target and the hook check above. The method 
 - **Completeness:** complete for the messages; tool results from the original run were not available.
 - **Source time context:** 2026-05-16 to 2026-05-17, with a filing request on 2026-12-24.
 - **Retention decision:** public-safe after redaction.
+- **Claude capture method:** stored chat messages read through the project's chat reader, none marked truncated. Speaker roles come from that reader's labels.
+- **Project context:** not supplied. Project instructions and knowledge files from May are unknown.
+- **Artifact status:** no Claude artifact in the chat. One attachment (the filing prompt) was opened and not carried. Tool output and the pages the assistant read or edited were not supplied.
