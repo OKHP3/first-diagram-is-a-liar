@@ -12,7 +12,7 @@ source_time_context: "America/Chicago"
 source_locator: "withheld (private chat)"
 retention_decision: "public-safe"
 source_independence: "pass"
-generated_at: "2026-12-30T05:43:14Z"
+generated_at: "2026-12-30T07:28:27Z"
 schema_version: "2.0"
 artifact_type: thread-context-extract
 ---
@@ -32,50 +32,53 @@ On May 17, 2026 Jamie dictated the release plan for the First Diagram series, fr
 - **Focus areas:** the plan, its outcome, the unused idea
 - **Must preserve:** Jamie's rematch conditions
 - **Safe exclusions:** filing procedure and private links
-- **Coverage rule:** plan and outcomes individually, procedure omitted
-- **Not carried forward:** capture instruction text and workspace routing
+- **Coverage rule:** plan, outcomes and corrections individually; filing procedure omitted
+- **Not carried forward:** capture instruction text, workspace routing, private links
 - **Source-independence test:** pass
 
 ## Coverage accounting
 
 | Material class | Assessed | Retained | Compressed | Omitted with reason | Missing or unavailable | Notes |
 |---|---:|---:|---:|---:|---:|---|
-| Turns | 6 | 3 | 1 | 2 | 0 | U2 is procedure, U3 is empty |
-| Rich elements | 3 | 1 | 0 | 2 | 0 | Instruction file read in full |
-| Decisions and alternatives | 3 | 3 | 0 | 0 | 0 | |
-| Reusable assets | 1 | 1 | 0 | 0 | 0 | Model-name check |
+| Turns | 6 | 3 | 1 | 2 | 0 | T003 is procedure, T005 is empty |
+| Rich elements | 5 | 1 | 1 | 3 | 0 | See E001 to E005 |
+| Decisions and alternatives | 4 | 4 | 0 | 0 | 0 | |
+| Reusable assets | 2 | 2 | 0 | 0 | 0 | Model-name check, rematch questions |
 
 ## Source synopsis
 
-Jamie named the project hub as the complete plan feeding the website, the article, the slide deck, comments, polls, and posts, and dictated what ships in each version. The assistant played the plan back as a table. On December 24 and 25 the chat was captured and checked against what had happened.
+Jamie named the project hub as the complete plan feeding the website, the article, the slide deck, comments, polls and posts, and dictated what ships in each version. The assistant read the hub and two article pages and played the plan back as a table. On December 24 and 25 the chat was captured and checked against what had happened.
 
 ## Turn ledger
 
-| Turn | Date | Role | Content |
-| --- | --- | --- | --- |
-| U1 | May 17 | Jamie | Dictated release plan, v0.3 status through v1.0 |
-| A1 | May 17 | Assistant | Status summary and release table |
-| U2 | Dec 24 | Jamie | Attached capture instruction |
-| A2 | Dec 24 | Assistant | Acknowledged and started |
-| U3 | Dec 25 | Jamie | Empty message |
-| A3 | Dec 25 | Assistant | Capture receipt |
+| Turn | Role | Role confidence | Boundary evidence | Content elements | Summary |
+|---|---|---|---|---|---|
+| T001 | user | high | structured sender field | E001 | May 17: dictated release plan, v0.3 status through v1.0 |
+| T002 | assistant | high | structured sender field | E002 | May 17: status summary and release table |
+| T003 | user | high | structured sender field | E003 | Dec 24: attached capture instruction |
+| T004 | assistant | high | structured sender field | none | Dec 24: acknowledged and started |
+| T005 | user | high | structured sender field | none | Dec 25: empty message |
+| T006 | assistant | high | structured sender field | E004, E005 | Dec 25: capture receipt |
 
 ## Content element ledger
 
-| Element | Owner | Fidelity | Action |
-| --- | --- | --- | --- |
-| Capture instruction (text file) | U2 | Full text read | Omit: procedure, not project content |
-| Private workspace links | U1, U2, A3 | Present | Omit: private |
-| Public repository and news links | A3 | Present | Retain where cited below |
+| Element | Turn | Type | Owner | Fidelity | Source locator | Destination reference | Catalog action |
+|---|---|---|---|---|---|---|---|
+| E001 | T001 | citation | user | referenced-not-supplied | private project hub link | withheld | omit-with-reason |
+| E002 | T002 | tool_event | assistant | description-only | page reads narrated in the reply; results not exported | Source synopsis | compress |
+| E003 | T003 | file | user | verbatim | text attachment, 148 lines, read in full | none: filing procedure | omit-with-reason |
+| E004 | T006 | citation | assistant | referenced-not-supplied | private workspace links | withheld | omit-with-reason |
+| E005 | T006 | citation | assistant | text-extracted | public repository and news links | cited below | retain |
 
 ## Normalization exceptions
 
-U3 has no text. "LOM" in U1 reads as LLM (dictation).
+T005 has no text. "LOM" in T001 reads as LLM (dictation). The export does not show tool results, so completeness is partial. No reply was cut off.
 
 ## The plan against what happened
 
 | Version | Planned on May 17 | Outcome as recorded December 24 |
-| --- | --- | --- |
+|---|---|---|
+| v0.3 | Finished and current everywhere (stated) | No later work found |
 | v0.4 | Website live; LinkedIn update May 19 | Unresolved, see below |
 | v0.5 | Within a week of v0.4, parts 0.5.0 to 0.5.6 | LinkedIn received v0.5 on September 28 |
 | v0.6 | Notion focus | Published on that topic |
@@ -86,19 +89,27 @@ U3 has no text. "LOM" in U1 reads as LLM (dictation).
 
 ## Value inventory
 
+| Area | Extracted value | Claim class | Source support |
+|---|---|---|---|
+| Purpose | Set out the release plan for the whole series | stated | T001 |
+| Context and constraints | One project hub feeds every public surface | stated | T001 |
+| Reasoning and alternatives | A rematch under today's conditions, never run | stated | T001 |
+| Decisions and outcomes | Series closed with a different v0.8 and v0.9 | inferred | T006 and the publication record |
+| Reusable assets | Model-name check, rematch design questions | proposal | T002, T006 |
+
 ### Rematch design (stated by Jamie, parked)
 
 Rerun the exercise using:
 
 - MCP connectors.
 - Notion as a data source.
-- The most advanced model available on each platform, including GPT-5.5, Opus 4.7, and the top Perplexity and Gemini models as of May 2026.
+- The most advanced model available on each platform. In May 2026 that meant GPT-5.5, Opus 4.7, and the top Perplexity and Gemini models.
 
 Jamie's words:
 
 > what would I do different if I were to do it today
 
-The repository's [rematch outline](https://github.com/OKHP3/first-diagram-is-a-liar/blob/main/archive/notion-captures/article-v0.8.md) records the idea. This adds the connector and data-source conditions from the dictation.
+The repository's [rematch outline](../../archive/notion-captures/article-v0.8.md) records the idea: the same eight prompts under cleaner conditions. The dictation adds the connector and data-source conditions.
 
 A rematch is a new test condition. Its results must not be merged into the original ranking.
 
@@ -110,30 +121,60 @@ A rematch is a new test condition. Its results must not be merged into the origi
 
 - The May schedule is history. It is kept for lineage, not as work to do.
 - The December capture recommended leaving the rematch parked: the series is closed, and a rerun only earns its space as its own article with every model and plan recorded (proposal, not a decision by Jamie).
+- The assistant's May reply also said v0.3 had no open items, which only repeated Jamie's statement, and that no v0.6 to v1.0 pages existed, which the December check found wrong. Do not reuse either.
 
 ## Actionable handoff
 
-Current state: capture complete, no committed work. Resume point: Jamie's answer on the rematch. Acceptance if it proceeds: models, plans, connectors, and data sources recorded per run.
+- **Current state:** capture complete, no committed work
+- **Resume point:** Jamie's answer on the rematch
+- **Required context:** this file and the publication record
+
+| Action | Owner | Status | Dependencies | Evidence or acceptance condition |
+|---|---|---|---|---|
+| Decide whether the rematch is a new piece or a research note | user | proposed | none | A recorded decision |
+| If it runs, record model, plan, connectors and data sources per run | unknown | proposed | decision above | Each entry carries all four |
 
 ## Reusable methods and assets
 
 ### Model-name check
 
-A1 read the dictated "GPT 55 and Op. 47" as GPT-5 and o4. The intended models were GPT-5.5 and Opus 4.7 (inferred, high confidence; see [Fortune](https://fortune.com/2026/04/23/openai-releases-gpt-5-5/) and [Gigazine](https://gigazine.net/news/20260424-openai-gpt-5-5)).
+T002 read the dictated "GPT 55 and Op. 47" as GPT-5 and o4. The intended models were GPT-5.5 and Opus 4.7 (inferred, high confidence; see [Fortune](https://fortune.com/2026/04/23/openai-releases-gpt-5-5/) and [Gigazine](https://gigazine.net/news/20260424-openai-gpt-5-5)).
 
 1. Treat an unfamiliar model name in dictation as possibly newer than your training.
 2. Check the vendor's current releases before "correcting" it.
 3. If it can't be checked, keep the user's wording and flag it.
 
+### Settle before any rematch (proposals from December 25, not accepted)
+
+| Issue | Why it matters | Proposal |
+|---|---|---|
+| The older outline says auto mode; the dictation says most advanced model | Auto lets the platform pick | Name and record the exact model on every run |
+| New models and new tooling change together | Improvement cannot be attributed | Two passes: same prompts on new models, then add connectors and Notion |
+| Access differed in the first run: Gemini was on a free tier, the other four core platforms paid | Unequal conditions | Record plan, model, connectors and date for each entry |
+
 ## Open questions and limits
 
-- Does the rematch become a new piece or stay a research note? Already listed in the [capture notes](https://github.com/OKHP3/first-diagram-is-a-liar/blob/main/archive/notion-captures/README.md). Owner: Jamie.
+- Does the rematch become a new piece or stay a research note? Already listed in the [capture notes](../../archive/notion-captures/README.md). Owner: Jamie.
 - Did the v0.4 LinkedIn update go out on May 19? Jamie later said it was posted; the September 28 record found the article still labeled v0.3. LinkedIn was not checked. Nothing depends on it now.
+- An early hub draft said AutoCAD 12; the locked version is R10. Do not reuse the early line.
 
 ## Rehydration test
 
-A new reader can recover the plan, what replaced it, the parked idea, its conditions, and the next step without the chat. Checked by the author, so not independent.
+| Test | Result | Evidence or gap |
+|---|---|---|
+| A reader can explain the objective without the source platform | pass | Introduction, synopsis |
+| Decisions and consequential rationale are recoverable | pass | Decisions section |
+| Current state and next action are unambiguous | pass | Actionable handoff |
+| Retained assets are available or missing assets are explicitly cataloged | pass | E001 to E005 |
+| No source account, thread, project, canvas, or connector is a runtime dependency | pass | Content is inline or in this repository |
+
+- **Overall source-independence result:** pass, checked by the author, so not independent
+- **Blocked capability, if any:** none
 
 ## Provenance and retention
 
-Source: one private Claude chat, supplied through the project's history. Publication outcomes come from the December capture and the repository's [publication record](https://github.com/OKHP3/first-diagram-is-a-liar/blob/main/docs/final-publication/publication-record.md); they were not re-verified today. Retention: public-safe. Private links and identifiers removed.
+- **Capture boundary:** one private Claude chat, six messages and one attachment, supplied through the project's history; tool results not exported
+- **Completeness:** partial
+- **Source time context:** 2026-05-17 to 2026-12-25, America/Chicago
+- **Retention decision:** public-safe
+- **Source caveats:** publication outcomes come from the December capture and the [publication record](../final-publication/publication-record.md); they were not re-verified
