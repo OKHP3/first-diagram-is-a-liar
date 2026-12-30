@@ -78,6 +78,49 @@ Every page ranks its own comment first and its own article second. A pattern tha
 
 The one point all the ranking text agrees on: the best article, post and comment need not come from the same model.
 
+## Parity rubric
+
+From a remediation plan that ChatGPT wrote and the owner attached to the chat. Claude accepted it with reservations on post length and block reordering. It is a proposal and was never scored against the finished pages.
+
+**Why pages drift.** One page was doing up to six jobs at once: episode narrative, source vault, diagram code archive, post drafting pad, interview transcript and editorial scratchpad.
+
+| Rule | Pass condition |
+|---|---|
+| Same headings | All pages use the same major H2 sections |
+| Same deliverables | Exactly Deliverables 1 to 3 are visible |
+| Same interview | All pages answer the same three questions |
+| Voice preserved | A reader could name the model without seeing its name |
+| Raw code quarantined | Diagram code sits in provenance or source sections, not mid-narrative |
+| Comparable density | No page is under 75% or over 125% of the others before the source vault |
+| No tone infection | No page borrows another seat's voice |
+| Honest weaknesses | Every page has a "missed or underplayed" section |
+| Links preserved | All render links stay intact |
+| Source preserved | Nothing raw is deleted, only moved |
+
+The interview questions, verbatim:
+
+1. What were you actually trying to solve with V1?
+2. What changed in V2, and was it better?
+3. Do you think yours was better than the synthesized result?
+
+Do not pad a short page or mechanically cut a long one. Aim for comparable reader commitment, not identical word count. Every page should walk the same path:
+
+1. What is this?
+2. What role did this model play?
+3. What unique idea did it contribute?
+4. What did its diagrams show?
+5. How did its thinking evolve?
+6. What did it get right?
+7. What did it miss?
+8. What publishable work came out of it?
+9. What did the model say for itself?
+
+Each page opens by saying the aim is a fair comparison: same structure, similar depth, comparable deliverables, different voice.
+
+## What could not be recovered
+
+Five long replies in the source chat (turns T006, T016, T018, T020, T022) can only be read to about 8,000 characters. Reading them one at a time returns the same cut. The missing tails include the end of the last audit's per-page editor prompts. The pages have changed since, so write new prompts from a fresh audit instead of reusing old ones. The full replies can be copied from the chat itself in the web or desktop app.
+
 ## Parity audit method
 
 1. Fetch every page fresh. Do not audit from memory.
