@@ -41,7 +41,7 @@ The v0.2 working session for *The First Diagram Is Usually a Liar* (April 14 to 
 | Material class | Assessed | Retained | Compressed | Omitted with reason | Missing or unavailable | Notes |
 |---|---:|---:|---:|---:|---:|---|
 | Turn groups (messages 0 to 54) | 7 | 4 | 2 | 1 | 0 | Later capture runs add nothing about v0.2 |
-| Rich elements | 6 | 1 | 1 | 2 | 2 | See element ledger |
+| Rich elements | 7 | 2 | 3 | 2 | 0 | See element ledger |
 | Decisions and alternatives | 10 | 10 | 0 | 0 | 0 | |
 | Reusable assets | 5 | 5 | 0 | 0 | 0 | |
 
@@ -60,27 +60,16 @@ This is one person's trial on the product as it was in April 2026. No transcript
 | Turn | Role | Role confidence | Boundary evidence | Content elements | Summary |
 |---|---|---|---|---|---|
 | 0 to 5 | user, assistant | high | structured chat record | E001 | Scope of v0.2, Mermaid explainer, Mermaid.ai finding, first post draft |
-| 6 to 13 | user, assistant | high | structured chat record | E002 | Four pieces, two-AI merge, peer review, editor handoff |
-| 14 to 25 | user, assistant | high | structured chat record | none | Reading time and length math, patch sizing |
-| 26 to 31 | user, assistant | high | structured chat record | E002 | Rebuilt article and website patches |
-| 32 to 35 | user, assistant | high | structured chat record | E003 | Review of the edited article and post |
-| 36 to 49 | user, assistant | high | structured chat record | E004, E005 | Banner lines, link target, Replit prompt |
-| 50 to 54 | user, assistant | high | structured chat record | E006 | Later capture runs in December 2026; process only |
-
-## Content element ledger
-
-| Element | Turn | Type | Owner | Fidelity | Source locator | Destination reference | Catalog action |
-|---|---|---|---|---|---|---|---|
-| E001 | 0 to 5 | citation | assistant | text-extracted | three-line Mermaid flowchart sample | not needed; any basic sample serves | compress |
-| E002 | 6 to 31 | generated_file | assistant | referenced-not-supplied | draft payload files | decisions and lines below | flag-missing |
-| E003 | 32 to 35 | file | user | metadata-only | private editor pages | none | omit-with-reason |
-| E004 | 36 to 49 | image | user | description-only | two phone screenshots of the banner | banner decisions below | omit-with-reason |
+| 6 to 13 | user, assistant | high | structured chat record | E002 | 6 to 31 | generated_file | assistant | text-extracted | draft payloads pasted back as attachments at turns 8, 10 and 28 | decisions, lines and alternatives below | compress |
+| E003 | 32 to 35 | file | user | text-extracted | editor's article draft and links to private editor pages | decisions and shipped note below | compress |
+| E004 | 36 to 49 | image | user | verbatim | two phone screenshots of the site banner | banner decisions below | omit-with-reason |
 | E005 | 48 to 49 | generated_file | assistant | referenced-not-supplied | banner prompt for Replit | rules summarized under reusable methods | retain |
-| E006 | 50 to 54 | file | user | metadata-only | capture instructions | none | flag-missing |
+| E006 | 50 to 54 | file | user | metadata-only | capture instructions | none | omit-with-reason |
+| E007 | 18 to 20 | file | user | metadata-only | pasted v0.1 article text and page source | public site history | retain |
 
 ## Normalization exceptions
 
-Older tool results and some attachments were not reopened for this extract. The ChatGPT side survives only as replies the author pasted into the chat. Claim classes below follow the supplied record; assistant statements are not treated as verified facts.
+The attachments the author supplied were reopened on December 30, 2026. Files the assistant generated in the chat were not opened directly; most of their text comes back in those attachments, except the final two patch files from turn 31. One long pasted message (turn 8) was cut off by the reader; its attachments carry the pasted packages. Project instructions and knowledge files were not supplied. The ChatGPT side survives only as replies the author pasted into the chat. Claim classes below follow the supplied record; assistant statements are not treated as verified facts.
 
 ## Value inventory
 
@@ -117,7 +106,18 @@ Older tool results and some attachments were not reopened for this extract. The 
 |---|---|---|---|---|
 | Retest Mermaid.ai before restating the critique | user | proposed | access to the product | dated test transcript |
 
-Shipped, checked against OKHP3/overkill-hill commit metadata: reading time changed from 18 to 12 minutes (`eaa2e116`, April 14 US Central), article update (`ea85ffe9`, April 16), article banner (`f4c3615f`, April 16), later visual edition (`69d4e7e3`, April 21), Final Cut (`1ed17e9a`, September 29). The saved session record says the site used the editor's article text rather than the website patch; the commit contents were not reread here.
+Shipped, checked against OKHP3/overkill-hill commits: reading time changed from 18 to 12 minutes (`eaa2e116`, April 14 US Central), article update (`ea85ffe9`, April 16), article banner (`f4c3615f`, April 16), later visual edition (`69d4e7e3`, April 21), Final Cut (`1ed17e9a`, September 29). The `ea85ffe9` update also changed the sitewide banner to an "Updated v0.2" line and set the reading time back to 18 minutes.
+
+The new page sections came mostly from the editor's article text. The website patch was only partly used: its third heading, "The One That Should Have Won," and a few paragraphs.
+
+## Corrections to what the session said
+
+| Claim in the session | Correction | Basis |
+|---|---|---|
+| Some assistant drafts listed Replit and left out Gemini in the council | The editor's article listed Claude, ChatGPT, Copilot, Gemini, Notion and Perplexity | editor's draft, turn 32 |
+| The pinned comment was about 710 characters | It measured 931 | December 2026 check, not rechecked here |
+| Bold text blocks publishing the LinkedIn article | Pasted asterisks are a problem in posts and comments; the article editor has its own bold | general knowledge, not retested |
+| The page had about 2,700 visible words | The count was about 2,280 | December 2026 check, not rechecked here |
 
 ## Reusable methods and assets
 
@@ -126,6 +126,11 @@ Shipped, checked against OKHP3/overkill-hill commit metadata: reading time chang
 - **One launch, four jobs:** post for the hook and finding, comment as the bridge, article for the story, website for the fullest treatment.
 - **Fenced build prompts:** name the one file, list the changes, then list what must not change, and check narrow-screen wrap.
 - **Check first-person drafts:** confirm every concrete detail in AI-drafted first-person copy against what the author actually said before publishing.
+
+- **Sizing a patch:** at an assumed 200 words per minute, the session targeted 700 to 900 new words for the website and 500 to 700 for the article (proposal; the rebuilt drafts ran longer).
+- **Define before you argue:** ChatGPT pointed to Mermaid's own description, a JavaScript-based diagramming tool that uses Markdown-inspired text definitions ([Mermaid introduction](https://mermaid.js.org/intro/), as cited in April 2026).
+
+Unused lines worth keeping: "It didn't lose because it couldn't draw. It lost because it couldn't wait." (ChatGPT) and "premature diagram commitment" as the runner-up name.
 
 Banner line used: "Starbucks has one. Daryl Hannah played one. Neither one draws flowcharts."
 
@@ -152,7 +157,7 @@ Banner line used: "Starbucks has one. Daryl Hannah played one. Neither one draws
 
 ## Provenance and retention
 
-- **Capture boundary:** one Claude chat, messages 0 to 54, attachments not reopened, plus commit metadata from OKHP3/overkill-hill
+- **Capture boundary:** one Claude chat, messages 0 to 54, and the author's attachments, read through the project's chat reader; commits from OKHP3/overkill-hill
 - **Completeness:** partial
 - **Source time context:** April 14 to 16, 2026, US Central; capture runs December 24 and 25, 2026
 - **Retention decision:** redacted
