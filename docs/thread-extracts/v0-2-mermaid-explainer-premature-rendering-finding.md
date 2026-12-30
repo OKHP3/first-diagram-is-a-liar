@@ -159,6 +159,9 @@ Banner line used: "Starbucks has one. Daryl Hannah played one. Neither one draws
 
 - **Capture boundary:** one Claude chat, messages 0 to 54, and the author's attachments, read through the project's chat reader; commits from OKHP3/overkill-hill
 - **Completeness:** partial
+- **Claude capture method:** export excerpt, read through the project's chat reader
+- **Claude Project context:** not supplied
+- **Artifact status:** author attachments reviewed; assistant-generated files not opened; no published artifact in this chat was supplied
 - **Source time context:** April 14 to 16, 2026, US Central; capture runs December 24 and 25, 2026
 - **Retention decision:** redacted
 - **Source caveats:** private links, personal details and audience figures removed
