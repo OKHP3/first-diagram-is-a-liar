@@ -25,7 +25,7 @@ artifact_type: thread-context-extract
 
 This research companion to the First Diagram case connects the article and tutorial, process capture, theme tooling, skill distribution, and the upstream implementations they depend on. It records how to reuse each part while retaining process evidence and diagram meaning. The detailed extracts and path ledgers expand the independent [portfolio evidence map](https://github.com/OKHP3/overkill-hill/blob/07a76f4bdb0bde2a61d665feaa26884381a5486c/docs/mermaid-repository-evidence-map.md), which summarizes the same pins. The [ReFolDec family map](https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map) retains the portfolio-wide map.
 
-A later [second reading](second-reading-findings.md) records defects and teaching cases that this review does not.
+A later [second reading](second-reading-findings.md) records defects and teaching cases that this review does not. A [third reading](tests-design-records-across-eight-public-mermaid-repositories.md) covers the test files and Mermaid 13 design records that the first two left unread.
 
 ## Extraction profile
 
