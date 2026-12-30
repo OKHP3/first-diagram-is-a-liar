@@ -41,7 +41,7 @@ This chat planned, ran and closed the v0.3 cycle of "The First Diagram Is Usuall
 | Material class | Assessed | Retained | Compressed | Omitted with reason | Missing or unavailable | Notes |
 |---|---:|---:|---:|---:|---:|---|
 | Turns or turn groups | 69 turns | 8 groups | 8 groups | private and third-party details | 12 reply tails | Long assistant replies arrived cut off |
-| Rich elements | attachments and links | 0 files | 0 | 0 | attached files not opened | Slides and screenshots referenced only |
+| Rich elements | 9 attachments, links | 0 files | 8 opened and summarized | analytics totals | 1 attachment | Opened in a second pass on December 30, 2026 |
 | Decisions and alternatives | all visible | 9 | rest | draft-level wording choices | 0 | |
 | Reusable assets | all visible | 4 | directives | code snippets | 0 | |
 
@@ -74,10 +74,16 @@ Four polls ran April 22, 23, 29 and 30. They drew 1,735 impressions and 5 votes 
 | E002 | T040 | image | user | referenced-not-supplied | analytics screenshot | figures restated by the user in T043 | retain |
 | E003 | T041 | citation | user | text-extracted | second model's tie-off advice | Decisions below | compress |
 | E004 | T063 | citation | unknown | text-extracted | reader comment | none | omit-with-reason |
+| E005 | T000, T042 | image | user | visually-reviewed | two account analytics screenshots | account-wide totals, not poll results | omit-with-reason |
+| E006 | T004, T008 | image | user | visually-reviewed | poll and document upload dialogs | platform limits below | compress |
+| E007 | T014 | generated_file | user | hash-matched | attached slide PDF, 18 pages | archive/diagramming-shootout/slides/etch-ai-sketch-using-a-council-to-design-at-velocity-square.pdf | retain |
+| E008 | T014 | generated_file | user | text-extracted | three copy-and-paste directives (alignment, social package, site update) | release plan and rubric below | compress |
+| E009 | T020 | image | user | visually-reviewed | two marked-up screenshots of the article sidebar (repository and diagram links) | site changes, superseded | omit-with-reason |
+| E010 | T014 | unknown | user | unavailable | one image the source no longer provides | none | missing |
 
 ## Normalization exceptions
 
-Twelve long assistant replies were cut off by the chat reader, so their endings were not assessed (the first is T007). Attached files were not opened. Turn numbers follow the source message index, which skips three values.
+Twelve long assistant replies were cut off by the chat reader, so their endings were not assessed (the first is T007). Eight of nine attached files were opened on December 30, 2026; the ninth is no longer available from the source. Turn numbers follow the source message index, which skips three values.
 
 ## Value inventory
 
@@ -91,6 +97,14 @@ Twelve long assistant replies were cut off by the chat reader, so their endings 
 | Architect verdict | Copilot V1 took Round 1 for renderer-level configuration; Claude V2 took Round 2 for keeping revision loops visible | stated | T040, T044 |
 
 The poll figures are the author's own platform readings as typed into the chat. Do not mix them with other test conditions.
+
+### From the attached files
+
+- **Platform limits seen on screen:** poll question 140 characters, 4 options of 30 characters each, 1-week duration selectable; document title 58 characters.
+- **Deck identity:** the attached 18-page PDF is byte-identical to the archived square PDF (SHA-256 23a800a1a9d87a8f0f01cf505d90aadeee098b1e254cd0a508241def7ca8c25d).
+- **Planned schedule (directive, April 2026):** April 21 deck post; April 22 and 23 V1 heats; April 28 V2 bridge post; April 29 and 30 V2 heats; then the scoring debrief.
+- **Planned heats:** V1 A: ChatGPT, Claude, Gemini, Perplexity. V1 B: Copilot, Notion, Replit. V2 A: ChatGPT, Copilot, Gemini, Notion. V2 B: ChatGPT Pro, Claude, Replit, Perplexity. V1 and V2 are separate test conditions.
+- **Planned rubric, seven criteria:** first-glance comprehension, semantic fidelity, diagram structure, visual hierarchy, theming discipline, iteration improvement, usefulness as a thinking artifact. No weights were given in the directive.
 
 ## Decisions and rationale
 
@@ -128,6 +142,7 @@ Lines worth keeping: "The first poll design was a liar too." "Reasons compound. 
 ## Open questions and limits
 
 - Endings of the cut-off replies are unknown.
+- One attached image could not be recovered.
 - Whether the homepage copy was corrected after T065 is not shown.
 - The chat states platform behaviors (poll reach, comment limits, article editing) that need checking before reuse.
 
