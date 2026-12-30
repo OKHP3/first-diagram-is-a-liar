@@ -25,6 +25,8 @@ artifact_type: thread-context-extract
 
 This research companion to the First Diagram case connects the article and tutorial, process capture, theme tooling, skill distribution, and the upstream implementations they depend on. It records how to reuse each part while retaining process evidence and diagram meaning. The detailed extracts and path ledgers expand the independent [portfolio evidence map](https://github.com/OKHP3/overkill-hill/blob/07a76f4bdb0bde2a61d665feaa26884381a5486c/docs/mermaid-repository-evidence-map.md), which summarizes the same pins. The [ReFolDec family map](https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map) retains the portfolio-wide map.
 
+A later [second reading](second-reading-findings.md) records defects and teaching cases that this review does not.
+
 ## Extraction profile
 
 The comprehensive profile in Skillz's [context-extraction family](https://github.com/OKHP3/skillz/tree/11416c4355c2aaf77aa586fbbbdc8a5789c670ff/context-extraction) was adapted to pinned Git trees. The generic `okhp3-thread-context-extraction` contract (2.1.0), its depth and evidence references, and its assembly script govern this extract. Source batches replace conversation turns. Each material finding has a source, evidence class and disposition. The universal session handoff (0.3.0) and Notion capture router (0.4.0) inform continuation and routing. Platform-specific conversation adapters do not apply to Git snapshots.
