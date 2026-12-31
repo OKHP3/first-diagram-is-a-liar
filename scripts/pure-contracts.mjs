@@ -145,6 +145,8 @@ async function run() {
       nextTest: maxClaim,
     };
     assert(session.validateSession(validBoundarySession), "schema boundaries should accept the final tutorial step and maximum text lengths");
+    assert(session.validateSession({ ...validBoundarySession, checklist: { claim: false, loops: true } }), "schema should accept a check that was ticked and then unticked");
+    assert(!session.validateSession({ ...validBoundarySession, checklist: { claim: "yes" } }), "schema should reject a check that is neither on nor off");
     assert(!session.validateSession({ ...validBoundarySession, activeStep: 5 }), "schema should reject an active step beyond the tutorial");
     assert(!session.validateSession({ ...validBoundarySession, premise: { ...validBoundarySession.premise, claim: `${maxClaim}x` } }), "schema should reject an overlong claim");
     assert(!session.validateSession({ ...validBoundarySession, roy: { ...validBoundarySession.roy, words: 201 } }), "schema should reject words above the allowed range");
@@ -171,11 +173,30 @@ async function run() {
     const migratedLegacy = session.loadSession(legacyStorage, fixedNow);
     assert(migratedLegacy.restored && migratedLegacy.migrated, "legacy storage should be reported as migrated");
     assertDeepEqual(migratedLegacy.session.checklist, { claim: true, loops: true }, "legacy storage should preserve completed checklist entries");
+    const untickedSession = { ...defaultSession, premise: { pattern: "hidden-loop", claim: "Keep me" }, checklist: { claim: true, loops: false } };
+    const untickedStorage = new MemoryStorage();
+    assert(session.persistSession(untickedStorage, untickedSession), "a session with an unticked check should save");
+    const reopened = session.loadSession(untickedStorage, fixedNow);
+    assert(reopened.restored, "unticking a check should not throw the saved session away");
+    assertDeepEqual(reopened.session, untickedSession, "a session with an unticked check should come back unchanged");
     const malformedStorage = new MemoryStorage({ [session.SESSION_STORAGE_KEY]: "{malformed" });
     const malformed = session.loadSession(malformedStorage, fixedNow);
     assert(malformed.available && !malformed.restored && !malformed.migrated, "malformed current storage should safely fall back without claiming restoration");
     const blocked = session.loadSession(new BlockedStorage(), fixedNow);
     assert(!blocked.available && !blocked.restored, "blocked storage should fall back to an unavailable session");
+    // A browser that blocks site data throws on the property itself, before any method is called.
+    globalThis.window = { get localStorage() { throw new Error("site data blocked"); } };
+    try {
+      const refused = session.loadSession(session.browserStorage, fixedNow);
+      assert(!refused.available && !refused.restored, "a browser that blocks site data should still open a session");
+      assert(!session.persistSession(session.browserStorage, refused.session) && !session.resetSession(session.browserStorage),
+        "saving and resetting should report blocked site data, not throw");
+      globalThis.window = { localStorage: new MemoryStorage() };
+      assert(session.persistSession(session.browserStorage, untickedSession) && session.loadSession(session.browserStorage, fixedNow).restored,
+        "a browser that allows site data should keep the session");
+    } finally {
+      delete globalThis.window;
+    }
     passed.push("session migration and storage failures");
 
     assertEqual(roy.calculateRoy(20, 1), 2.5, "ROY should calculate the minimum input edge");
@@ -196,11 +217,35 @@ async function run() {
       "V1 should remain the straight first pass");
     assert(workbench.workbenchStates.v2.source.includes("doubt / revise") && workbench.workbenchStates.v2.source.includes("missing exception"),
       "V2 should expose both revision loopbacks");
+    const { v1, v2 } = workbench.workbenchStates;
+    assertDeepEqual(workbench.readEdges(v2.source).map((edge) => `${edge.from}${edge.returns ? "-.->" : "-->"}${edge.to}`),
+      ["A-->B", "B-->C", "C-->D", "D-.->B", "C-.->A"], "the drawing should take every V2 arrow from the source");
+    assertEqual(workbench.readEdges(v1.source).filter((edge) => edge.returns).length, 0, "V1 should have no return path");
+    const box = (left, top, width = 156, height = 98) => ({ left, top, right: left + width, bottom: top + height });
+    const layouts = {
+      wide: { A: box(47, 63), B: box(301, 63), C: box(536, 63), D: box(737, 180) },
+      narrow: { A: box(17, 63, 130), B: box(188, 63, 130, 112), C: box(17, 238, 130, 112), D: box(188, 390, 130, 112) },
+    };
+    const onEdge = ([x, y], { left, top, right, bottom }) => x >= left && x <= right && y >= top && y <= bottom && (x === left || x === right || y === top || y === bottom);
+    const crosses = ([[x1, y1], [x2, y2]], { left, top, right, bottom }) => Math.max(x1, x2) > left && Math.min(x1, x2) < right && Math.max(y1, y2) > top && Math.min(y1, y2) < bottom;
+    for (const [layout, boxes] of Object.entries(layouts)) {
+      for (const edge of workbench.readEdges(v2.source)) {
+        const points = workbench.routeEdge(edge, boxes);
+        const name = `${layout} ${edge.from} to ${edge.to}`;
+        assert(onEdge(points[0], boxes[edge.from]), `${name} should leave from ${edge.from}`);
+        assert(onEdge(points.at(-1), boxes[edge.to]), `${name} should end on ${edge.to}`);
+        const segments = points.slice(1).map((point, index) => [points[index], point]);
+        assert(segments.every(([[x1, y1], [x2, y2]]) => x1 === x2 || y1 === y2), `${name} should run straight along the grid`);
+        assert(Object.values(boxes).every((item) => !segments.some((segment) => crosses(segment, item))), `${name} should not run through a box`);
+      }
+    }
+    assert(workbench.describeDrawing(v2, true).includes("from ROY check back to spark") && !workbench.describeDrawing(v2, false).includes("return"),
+      "the text alternative should describe the return paths only while they are drawn");
     passed.push("workbench revision contract");
 
     assert(!rootAppSource.includes('from "mermaid"') && !rootAppSource.includes('from "mermaid/') && !rootAppSource.includes("mermaid.initialize"),
       "the root tutorial should not acquire an opportunistic Mermaid runtime dependency");
-    assert(rootAppSource.includes('role="img"') && rootAppSource.includes("aria-label={model.visual}"),
+    assert(rootAppSource.includes('role="img"') && rootAppSource.includes("aria-label={drawing}"),
       "the fixed workbench SVG should expose an accessible image role and label");
     assert(rootAppSource.includes('<strong>Text alternative:</strong>') && rootAppSource.includes("Illustrative SVG only"),
       "the fixed workbench should keep its prose alternative and honest renderer boundary");
@@ -296,6 +341,9 @@ async function run() {
     assert(handoff.getHandoffFilename("full") === handoff.HANDOFF_FILENAME &&
       handoff.getHandoffFilename("redacted") === handoff.REDACTED_HANDOFF_FILENAME,
     "handoff mode should select distinct deterministic filenames");
+    const v2Packet = (showLoops) => handoff.buildHandoffMarkdown({ ...handoffSession, workbench: { revision: "v2", showLoops } }, "2026-09-03");
+    assert(v2Packet(true).includes("from ROY check back to spark") && !/dashed (paths return|arrows mean)/i.test(v2Packet(false)),
+      "the handoff should describe the return paths only while they are drawn");
     passed.push("handoff full and redacted deterministic output");
   } finally {
     await rm(modules.temporaryRoot, { recursive: true, force: true });
