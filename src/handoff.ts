@@ -1,7 +1,7 @@
 import type { CouncilCriterion } from "./council";
 import type { SessionState } from "./session";
 import { calculateRoy, getRoyInterpretation } from "./roy";
-import { workbenchStates } from "./workbench";
+import { describeDrawing, workbenchStates } from "./workbench";
 
 export const HANDOFF_FILENAME = "first-diagram-is-a-liar-handoff.md";
 export const REDACTED_HANDOFF_FILENAME = "first-diagram-is-a-liar-handoff-redacted.md";
@@ -59,6 +59,7 @@ export function buildHandoffMarkdown(
   mode: HandoffMode = "full",
 ): string {
   const workbench = workbenchStates[session.workbench.revision];
+  const drawing = describeDrawing(workbench, session.workbench.showLoops);
   const score = calculateRoy(session.roy.words, session.roy.clarity);
   const learnerTextFields = getLearnerTextFields(session);
   const learnerText = (value: string, empty = "Not entered") => mode === "redacted"
@@ -118,7 +119,7 @@ ROY means **Return on Your Words**: useful understanding relative to the effort 
 
 - **Selected revision:** ${workbench.label}
 - **Revision loopbacks:** ${session.workbench.showLoops ? "Visible" : "Hidden"}
-- **Visual state:** ${workbench.visual}
+- **Visual state:** ${drawing}
 - **What changed:** ${workbench.change}
 - **Source excerpt:**
 
@@ -126,7 +127,7 @@ ROY means **Return on Your Words**: useful understanding relative to the effort 
 ${workbench.source}
 \`\`\`
 
-- **Text alternative:** ${workbench.visual} ${workbench.loopNote}
+- **Text alternative:** ${drawing}${session.workbench.showLoops ? ` ${workbench.loopNote}` : ""}
 
 ## Council comparison
 

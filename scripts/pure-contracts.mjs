@@ -322,6 +322,9 @@ async function run() {
     assert(handoff.getHandoffFilename("full") === handoff.HANDOFF_FILENAME &&
       handoff.getHandoffFilename("redacted") === handoff.REDACTED_HANDOFF_FILENAME,
     "handoff mode should select distinct deterministic filenames");
+    const v2Packet = (showLoops) => handoff.buildHandoffMarkdown({ ...handoffSession, workbench: { revision: "v2", showLoops } }, "2026-09-03");
+    assert(v2Packet(true).includes("from ROY check back to spark") && !/dashed (paths return|arrows mean)/i.test(v2Packet(false)),
+      "the handoff should describe the return paths only while they are drawn");
     passed.push("handoff full and redacted deterministic output");
   } finally {
     await rm(modules.temporaryRoot, { recursive: true, force: true });
