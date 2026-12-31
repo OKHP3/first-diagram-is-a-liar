@@ -17,8 +17,9 @@ This changelog tracks the evolution of the article, supporting artifacts, and th
 
 ## 2026-12-31: The app says what it sends
 
-- The privacy text no longer says that nothing is sent. Your answers stay in
-  this browser, and Google Analytics counts page views. The footer says so.
+- The handoff packet, the footer and the reset message no longer imply that no
+  analytics is involved. What you type stays in this browser. The published
+  site uses Google Analytics to count visits, steps, clicks and campaign links.
 
 ## 2026-12-30: Two tutorial fixes
 
