@@ -175,3 +175,5 @@ textarea:focus { outline: 2px solid var(--amber); outline-offset: 2px; border-co
   .topbar .display-tools { margin-left: 0; }
   .topbar .session-status { flex-basis: 100%; }
 }
+.site-footer { flex-wrap: wrap; }.site-privacy { flex-basis: 100%; max-width: 760px; margin: 0; line-height: 1.55; }.site-privacy strong { color: var(--paper); }
+@media (max-width: 700px) { .site-privacy { flex-basis: auto; } }

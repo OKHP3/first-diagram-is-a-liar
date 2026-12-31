@@ -323,6 +323,12 @@ async function run() {
       redactedMarkdown.includes("Synthesis outcome:** combine") &&
       redactedMarkdown.includes("- [x] The claim is clear before the diagram appears."),
     "redacted handoff should retain privacy boundary and structural receipts");
+    // The packet and the page have to agree with the analytics tag that index.html loads on the published site.
+    const loadsAnalytics = (await readFile(join(root, "index.html"), "utf8")).includes("googletagmanager.com/gtag/js");
+    const saysSo = { "the full packet": firstMarkdown, "the redacted packet": redactedMarkdown, "the page footer": rootAppSource };
+    for (const [place, text] of Object.entries(saysSo)) {
+      assertEqual(text.includes("published site uses Google Analytics"), loadsAnalytics, `${place} should say whether the published site uses Google Analytics`);
+    }
     for (const [field, value] of Object.entries(learnerTextFixture)) {
       const uniqueMarker = value.match(/_(\w+)_/)?.[1];
       assert(uniqueMarker && !redactedMarkdown.includes(uniqueMarker),

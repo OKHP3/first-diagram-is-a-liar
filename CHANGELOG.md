@@ -15,6 +15,12 @@ All notable public-facing changes to **The First Diagram Is Usually a Liar** pro
 
 This changelog tracks the evolution of the article, supporting artifacts, and the ETCH-AI-SKETCH methodology archive.
 
+## 2026-12-31: The app says what it sends
+
+- The handoff packet, the footer and the reset message no longer imply that no
+  analytics is involved. What you type stays in this browser. The published
+  site uses Google Analytics to count visits, steps, clicks and campaign links.
+
 ## 2026-12-30: Two tutorial fixes
 
 - Unticking a box in the shipping checklist no longer throws away the saved
