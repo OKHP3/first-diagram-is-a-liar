@@ -184,6 +184,19 @@ async function run() {
     assert(malformed.available && !malformed.restored && !malformed.migrated, "malformed current storage should safely fall back without claiming restoration");
     const blocked = session.loadSession(new BlockedStorage(), fixedNow);
     assert(!blocked.available && !blocked.restored, "blocked storage should fall back to an unavailable session");
+    // A browser that blocks site data throws on the property itself, before any method is called.
+    globalThis.window = { get localStorage() { throw new Error("site data blocked"); } };
+    try {
+      const refused = session.loadSession(session.browserStorage, fixedNow);
+      assert(!refused.available && !refused.restored, "a browser that blocks site data should still open a session");
+      assert(!session.persistSession(session.browserStorage, refused.session) && !session.resetSession(session.browserStorage),
+        "saving and resetting should report blocked site data, not throw");
+      globalThis.window = { localStorage: new MemoryStorage() };
+      assert(session.persistSession(session.browserStorage, untickedSession) && session.loadSession(session.browserStorage, fixedNow).restored,
+        "a browser that allows site data should keep the session");
+    } finally {
+      delete globalThis.window;
+    }
     passed.push("session migration and storage failures");
 
     assertEqual(roy.calculateRoy(20, 1), 2.5, "ROY should calculate the minimum input edge");
