@@ -7,7 +7,7 @@ import { council, councilCriteria } from "./council";
 import { buildHandoffMarkdown, getHandoffFilename, type HandoffMode, publicSourceLinks } from "./handoff";
 import { trackTutorialStepView } from "./analytics";
 import { calculateRoy, getRoyBand, getRoyInterpretation, royPresets } from "./roy";
-import { CLAIM_MAX_LENGTH, createDefaultSession, loadSession, persistSession, resetSession, type LiePattern, type SessionState } from "./session";
+import { browserStorage, CLAIM_MAX_LENGTH, createDefaultSession, loadSession, persistSession, resetSession, type LiePattern, type SessionState } from "./session";
 import { describeDrawing, pathOf, readEdges, routeEdge, workbenchStates, type Boxes } from "./workbench";
 
 const steps = [
@@ -115,7 +115,7 @@ function App() {
   const completedSteps = session.visitedSteps.filter((step) => step < activeStep || (step === 4 && readyCount === checklist.length));
 
   useEffect(() => {
-    const result = loadSession(window.localStorage);
+    const result = loadSession(browserStorage);
     setSession(result.session);
     setStorageStatus(result.available ? "saved" : "session-only");
     setStorageReady(true);
@@ -128,7 +128,7 @@ function App() {
   }, [activeStep, storageReady]);
   useEffect(() => {
     if (!storageReady) return;
-    const stored = persistSession(window.localStorage, session);
+    const stored = persistSession(browserStorage, session);
     if (!stored) setStorageStatus("session-only");
   }, [session, storageReady]);
   useEffect(() => {
@@ -173,7 +173,7 @@ function App() {
   function toggleCheck(id: string) { updateSession((current) => ({ ...current, checklist: { ...current.checklist, [id]: !current.checklist[id] } })); }
   function reset() {
     if (!window.confirm("Reset this local learning session? Your premise, controls, and checklist will be cleared.")) return;
-    const removed = resetSession(window.localStorage); setSession(createDefaultSession()); setStorageStatus(removed ? "saved" : "session-only"); setResetMessage("Session reset. Nothing was sent anywhere."); window.history.pushState({}, "", "#step-1"); window.setTimeout(() => setResetMessage(""), 3000);
+    const removed = resetSession(browserStorage); setSession(createDefaultSession()); setStorageStatus(removed ? "saved" : "session-only"); setResetMessage("Session reset. Nothing was sent anywhere."); window.history.pushState({}, "", "#step-1"); window.setTimeout(() => setResetMessage(""), 3000);
   }
 
   return <><a className="skip-link" href="#main-content">Skip to content</a><div className="app-shell"><StepRail activeStep={activeStep} completedSteps={completedSteps} onSelect={goToStep} />
