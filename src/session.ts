@@ -54,7 +54,7 @@ function hasOnlyKeys(value: Record<string, unknown>, allowed: string[]): boolean
 
 function validChecklist(value: unknown): value is Record<string, boolean> {
   if (!isRecord(value)) return false;
-  return Object.entries(value).every(([key, item]) => checklistIds.includes(key as typeof checklistIds[number]) && item === true);
+  return Object.entries(value).every(([key, item]) => checklistIds.includes(key as typeof checklistIds[number]) && typeof item === "boolean");
 }
 
 export function validateSession(value: unknown): value is SessionState {
@@ -86,6 +86,13 @@ function migrate(value: Record<string, unknown>, now: number): SessionState | nu
 }
 
 export type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+
+/** Reading `window.localStorage` can throw by itself when a browser blocks site data, so it is read inside each call. */
+export const browserStorage: StorageLike = {
+  getItem: (key) => window.localStorage.getItem(key),
+  setItem: (key, value) => window.localStorage.setItem(key, value),
+  removeItem: (key) => window.localStorage.removeItem(key),
+};
 
 export function loadSession(storage: StorageLike, now = Date.now()): { session: SessionState; available: boolean; restored: boolean; migrated: boolean } {
   let raw: string | null;

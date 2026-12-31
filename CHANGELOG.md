@@ -15,6 +15,14 @@ All notable public-facing changes to **The First Diagram Is Usually a Liar** pro
 
 This changelog tracks the evolution of the article, supporting artifacts, and the ETCH-AI-SKETCH methodology archive.
 
+## 2026-12-30: Two tutorial fixes
+
+- Unticking a box in the shipping checklist no longer throws away the saved
+  session on the next visit.
+- The V2 "honest revision" drawing now takes its arrows from the source shown
+  beside it, so the missing exception returns from ROY check to spark. The text
+  alternative follows the loopback switch.
+
 ## 2026-09-29: Final Cut published
 
 Added after the fact on 2026-12-24.

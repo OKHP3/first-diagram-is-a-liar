@@ -442,6 +442,18 @@ async function runAcceptance() {
       };
     })()`, "step 3 revision loop state");
     assert(loopState.pressed === "true" && loopState.visible, "step 3 revision loop state", "revision loopbacks should be visible initially");
+    const arrows = await client.evaluate(`(() => {
+      const near = (point, box) => point.x >= box.left - 2 && point.x <= box.right + 2 && point.y >= box.top - 2 && point.y <= box.bottom + 2;
+      return [...document.querySelectorAll(".diagram-lines path[data-from]")].map((path) => {
+        const matrix = path.getScreenCTM();
+        const at = (length) => path.getPointAtLength(length).matrixTransform(matrix);
+        const box = (id) => document.querySelector('[data-node="' + id + '"]').getBoundingClientRect();
+        return { name: path.dataset.from + path.dataset.to, starts: near(at(0), box(path.dataset.from)), ends: near(at(path.getTotalLength()), box(path.dataset.to)) };
+      });
+    })()`, "step 3 arrows");
+    assert(arrows.map((arrow) => arrow.name).join(" ") === "AB BC CD DB CA" && arrows.every((arrow) => arrow.starts && arrow.ends),
+      "step 3 arrows", `every V2 arrow should run between the two boxes its source names: ${JSON.stringify(arrows)}`);
+    passed.push("V2 drawing matches its source");
     await click(client, ".toggle-button", "step 3 loopback toggle");
     await waitFor(client, 'document.querySelector(".toggle-button")?.getAttribute("aria-pressed") === "false" && [...document.querySelectorAll(".loop-line")].every((line) => getComputedStyle(line).opacity === "0")', "step 3 loopback toggle");
     await click(client, ".toggle-button", "step 3 loopback toggle");

@@ -1,5 +1,5 @@
 import { AppearanceControls } from "./appearance-controls";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { FinalCutIntro, RoyPractice, VisualPreferencesLab, CouncilEvidence, OperatingMethod, ResourceDirectory, finalCutUrl } from "./final-cut";
 import { notionSourceDigest } from "./notion-sourced";
 import registrySnapshot from "../archive/notion-captures/visual-language-diagram-types.json";
@@ -7,8 +7,8 @@ import { council, councilCriteria } from "./council";
 import { buildHandoffMarkdown, getHandoffFilename, type HandoffMode, publicSourceLinks } from "./handoff";
 import { trackTutorialStepView } from "./analytics";
 import { calculateRoy, getRoyBand, getRoyInterpretation, royPresets } from "./roy";
-import { CLAIM_MAX_LENGTH, createDefaultSession, loadSession, persistSession, resetSession, type LiePattern, type SessionState } from "./session";
-import { workbenchStates } from "./workbench";
+import { browserStorage, CLAIM_MAX_LENGTH, createDefaultSession, loadSession, persistSession, resetSession, type LiePattern, type SessionState } from "./session";
+import { describeDrawing, pathOf, readEdges, routeEdge, workbenchStates, type Boxes } from "./workbench";
 
 const steps = [
   { number: "01", label: "Spot the lie", kicker: "The premise" },
@@ -48,18 +48,40 @@ function SectionIntro({ eyebrow, title, copy }: { eyebrow: string; title: string
   return <div className="section-intro"><p className="eyebrow"><span className="eyebrow-mark">↳</span>{eyebrow}</p><h2>{title}</h2><p className="section-copy">{copy}</p></div>;
 }
 
+/** Where each box sits on the stage. The arrows are drawn from this, so they always end on a box. */
+function useNodeBoxes(stage: RefObject<HTMLDivElement | null>): Boxes | null {
+  const [boxes, setBoxes] = useState<Boxes | null>(null);
+  useLayoutEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    const nodes = [...element.querySelectorAll<HTMLElement>("[data-node]")];
+    const measure = () => setBoxes(Object.fromEntries(nodes.map((node) => [node.dataset.node, {
+      left: node.offsetLeft, top: node.offsetTop, right: node.offsetLeft + node.offsetWidth, bottom: node.offsetTop + node.offsetHeight,
+    }])));
+    measure();
+    const observer = new ResizeObserver(measure);
+    [element, ...nodes].forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, [stage]);
+  return boxes;
+}
+
 function DiagramWorkbench({ revision, showLoops, onRevision, onToggleLoops }: { revision: "v1" | "v2"; showLoops: boolean; onRevision: (revision: "v1" | "v2") => void; onToggleLoops: () => void }) {
   const model = workbenchStates[revision];
+  const drawing = describeDrawing(model, showLoops);
+  const stage = useRef<HTMLDivElement>(null);
+  const boxes = useNodeBoxes(stage);
+  const edges = useMemo(() => readEdges(model.source), [model.source]);
   return <div className="workbench-wrap">
     <div className="revision-tabs" role="tablist" aria-label="Workbench revision"><button role="tab" aria-selected={revision === "v1"} className={revision === "v1" ? "is-selected" : ""} onClick={() => onRevision("v1")}>V1 / tidy first pass</button><button role="tab" aria-selected={revision === "v2"} className={revision === "v2" ? "is-selected" : ""} onClick={() => onRevision("v2")}>V2 / honest revision</button></div>
     <div className="workbench-shell" id="workbench">
       <div className="workbench-toolbar"><div><span className="status-light" /> {model.label}</div><button className={`toggle-button ${showLoops ? "is-on" : ""}`} onClick={onToggleLoops} aria-label={showLoops ? "Hide revision loopbacks" : "Show revision loopbacks"} aria-pressed={showLoops}><span className="toggle-track"><span /></span>{showLoops ? "Loopbacks visible" : "Happy path only"}</button></div>
-      <div className="diagram-stage" aria-label={`Illustrative ${revision.toUpperCase()} diagram: ${model.visual}`}>
-        <svg className="diagram-lines" viewBox="0 0 800 420" role="img" aria-label={model.visual}><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="currentColor" /></marker></defs><path className="forward-line" d="M108 98 H260" markerEnd="url(#arrow)" /><path className="forward-line" d="M340 98 H500" markerEnd="url(#arrow)" /><path className="forward-line" d="M580 98 C650 98 688 140 688 212" markerEnd="url(#arrow)" />{revision === "v2" && <><path className={`loop-line ${showLoops ? "is-visible" : ""}`} d="M640 252 C640 364 432 378 398 248" markerEnd="url(#arrow)" /><path className={`loop-line secondary ${showLoops ? "is-visible" : ""}`} d="M300 248 C260 338 132 334 118 198" markerEnd="url(#arrow)" /></>}</svg>
-        <div className="diagram-node node-spark"><span className="node-index">A</span><strong>SPARK</strong><small>Text is getting expensive.</small></div><div className="diagram-node node-draft"><span className="node-index">B</span><strong>ROUGH DRAFT</strong><small>Make the wrong answer visible.</small></div><div className="diagram-node node-check"><span className="node-index">C</span><strong>ROY CHECK</strong><small>Does the visual earn its words?</small></div><div className="diagram-node node-ship"><span className="node-index">D</span><strong>SHIP THE PROOF</strong><small>Clarity survives contact.</small></div>{revision === "v2" && <div className={`diagram-loop-label ${showLoops ? "is-visible" : ""}`}>doubt / revise / try again</div>}<div className="diagram-caption"><span className="legend-line" /> forward motion <span className="legend-dash" /> revision loop</div>
+      <div className="diagram-stage" ref={stage} aria-label={`Illustrative ${revision.toUpperCase()} diagram: ${drawing}`}>
+        <svg className="diagram-lines" role="img" aria-label={drawing}><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path className="arrow-forward" d="M0,0 L8,4 L0,8 Z" /></marker><marker id="arrow-back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path className="arrow-back" d="M0,0 L8,4 L0,8 Z" /></marker></defs>{boxes && edges.map((edge) => <path className={edge.returns ? `loop-line ${showLoops ? "is-visible" : ""}` : "forward-line"} data-from={edge.from} data-to={edge.to} d={pathOf(routeEdge(edge, boxes))} markerEnd={edge.returns ? "url(#arrow-back)" : "url(#arrow)"} key={`${edge.from}-${edge.to}`} />)}</svg>
+        <div className="diagram-node node-spark" data-node="A"><span className="node-index">A</span><strong>SPARK</strong><small>Text is getting expensive.</small></div><div className="diagram-node node-draft" data-node="B"><span className="node-index">B</span><strong>ROUGH DRAFT</strong><small>Make the wrong answer visible.</small></div><div className="diagram-node node-check" data-node="C"><span className="node-index">C</span><strong>ROY CHECK</strong><small>Does the visual earn its words?</small></div><div className="diagram-node node-ship" data-node="D"><span className="node-index">D</span><strong>SHIP THE PROOF</strong><small>Clarity survives contact.</small></div>{revision === "v2" && <><div className={`diagram-loop-label loop-label-doubt ${showLoops ? "is-visible" : ""}`}>doubt / revise / try again</div><div className={`diagram-loop-label loop-label-exception ${showLoops ? "is-visible" : ""}`}>missing exception</div></>}<div className="diagram-caption"><span className="legend-line" /> forward motion <span className="legend-dash" /> revision loop</div>
       </div>
     </div>
-    <div className="workbench-evidence"><div><span className="panel-kicker">SOURCE EXCERPT / SELECTABLE</span><pre>{model.source}</pre></div><div><span className="panel-kicker">WHAT CHANGED?</span><p>{model.change}</p><p className="text-alternative"><strong>Text alternative:</strong> {model.visual} {showLoops && model.loopNote}</p></div></div>
+    <div className="workbench-evidence"><div><span className="panel-kicker">SOURCE EXCERPT / SELECTABLE</span><pre>{model.source}</pre></div><div><span className="panel-kicker">WHAT CHANGED?</span><p>{model.change}</p><p className="text-alternative"><strong>Text alternative:</strong> {drawing} {showLoops && model.loopNote}</p></div></div>
     <p className="illustrative-note">Illustrative SVG only. These V1/V2 teaching states are distinct from the preserved competition rounds. This is not a live Mermaid parser or general-purpose diagram editor.</p>
   </div>;
 }
@@ -93,7 +115,7 @@ function App() {
   const completedSteps = session.visitedSteps.filter((step) => step < activeStep || (step === 4 && readyCount === checklist.length));
 
   useEffect(() => {
-    const result = loadSession(window.localStorage);
+    const result = loadSession(browserStorage);
     setSession(result.session);
     setStorageStatus(result.available ? "saved" : "session-only");
     setStorageReady(true);
@@ -106,7 +128,7 @@ function App() {
   }, [activeStep, storageReady]);
   useEffect(() => {
     if (!storageReady) return;
-    const stored = persistSession(window.localStorage, session);
+    const stored = persistSession(browserStorage, session);
     if (!stored) setStorageStatus("session-only");
   }, [session, storageReady]);
   useEffect(() => {
@@ -151,7 +173,7 @@ function App() {
   function toggleCheck(id: string) { updateSession((current) => ({ ...current, checklist: { ...current.checklist, [id]: !current.checklist[id] } })); }
   function reset() {
     if (!window.confirm("Reset this local learning session? Your premise, controls, and checklist will be cleared.")) return;
-    const removed = resetSession(window.localStorage); setSession(createDefaultSession()); setStorageStatus(removed ? "saved" : "session-only"); setResetMessage("Session reset. Nothing was sent anywhere."); window.history.pushState({}, "", "#step-1"); window.setTimeout(() => setResetMessage(""), 3000);
+    const removed = resetSession(browserStorage); setSession(createDefaultSession()); setStorageStatus(removed ? "saved" : "session-only"); setResetMessage("Session reset. Nothing was sent anywhere."); window.history.pushState({}, "", "#step-1"); window.setTimeout(() => setResetMessage(""), 3000);
   }
 
   return <><a className="skip-link" href="#main-content">Skip to content</a><div className="app-shell"><StepRail activeStep={activeStep} completedSteps={completedSteps} onSelect={goToStep} />
