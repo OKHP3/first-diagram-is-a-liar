@@ -54,7 +54,7 @@ function hasOnlyKeys(value: Record<string, unknown>, allowed: string[]): boolean
 
 function validChecklist(value: unknown): value is Record<string, boolean> {
   if (!isRecord(value)) return false;
-  return Object.entries(value).every(([key, item]) => checklistIds.includes(key as typeof checklistIds[number]) && item === true);
+  return Object.entries(value).every(([key, item]) => checklistIds.includes(key as typeof checklistIds[number]) && typeof item === "boolean");
 }
 
 export function validateSession(value: unknown): value is SessionState {
