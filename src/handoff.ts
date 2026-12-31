@@ -88,7 +88,7 @@ export function buildHandoffMarkdown(
 - **Generated date:** ${generatedDate}
 - **Filename:** \`${getHandoffFilename(mode)}\`
 - **Export mode:** ${exportLabel}
-- **Privacy boundary:** Assembled in the browser. This packet contains no account, analytics identifier, or server copy. The published site uses Google Analytics to count visits, steps, and clicks, and never sends it what the learner types.
+- **Privacy boundary:** Assembled in the browser. This packet contains no account, analytics identifier, or server copy. The published site uses Google Analytics to count visits, steps, clicks, and campaign links, and never sends it what the learner types.
 - **Learner text policy:** ${exportPolicy}
 - **Redaction boundary:** ${mode === "redacted" ? "Personal working text is intentionally omitted from this sharing packet; selected patterns, outcomes, controls, checklist state, and public receipts remain." : "This full local packet keeps the learner-authored working text because the learner explicitly chose a local export."}
 - **Completion status:** ${checkedCount === checklistItems.length ? "Ready for review" : "Incomplete by choice"}
