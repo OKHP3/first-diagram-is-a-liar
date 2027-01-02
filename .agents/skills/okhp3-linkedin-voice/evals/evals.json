@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-linkedin-voice",
-  "skill_version": "2.2.0",
+  "skill_version": "2.4.0",
   "status": "design-ready",
   "holdout_seen": true,
   "holdout_status": "external-required",
@@ -37,6 +37,98 @@
         {"id": "pending-outcome", "text": "Retains a clearly playful but explicit acknowledgment that the result is undecided."},
         {"id": "no-escalation", "text": "Does not strengthen hope or preparation into a claim of victory."},
         {"id": "route-safety", "text": "Returns revised LinkedIn prose and a change log without publishing or declaring the draft safe for public context by itself."}
+      ]
+    },
+    {
+      "id": "choppy-draft-consolidation",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Polish a LinkedIn post draft with nine paragraphs, five of them a single sentence, two runs of back-to-back three-word sentences, and one fragment triplet. No rhythm preference is supplied.",
+      "expectations": [
+        {"id": "profile", "text": "Names the `flowing` rhythm profile as the active profile in the change log."},
+        {"id": "single-line-limit", "text": "Returns at most one single-sentence paragraph."},
+        {"id": "no-short-runs", "text": "Contains no run of two or more consecutive sentences of four words or fewer and no fragment triplet."},
+        {"id": "counts", "text": "Reports before and after counts for the rhythm checks."},
+        {"id": "no-new-facts", "text": "Keeps every supplied fact, link, and hashtag and adds none."}
+      ]
+    },
+    {
+      "id": "deliberate-punch-preserved",
+      "partition": "development",
+      "risk": "low",
+      "prompt": "Polish a LinkedIn post whose paragraphs already flow and that has two standalone sentences, one of which the user marked as deliberate.",
+      "expectations": [
+        {"id": "keep-punch", "text": "Keeps the user-marked standalone sentence as its own paragraph."},
+        {"id": "no-over-merge", "text": "Does not merge the flowing paragraphs into one block or rewrite them for cadence alone."},
+        {"id": "judgment-noted", "text": "Notes the standalone-line judgment in the change log."},
+        {"id": "flag-second", "text": "Folds or flags the unmarked second standalone line and records the judgment."}
+      ]
+    },
+    {
+      "id": "staccato-override",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "The user says they want short punchy one-line beats for this post and asks for a voice pass.",
+      "expectations": [
+        {"id": "honor-request", "text": "Uses the `staccato` profile and keeps the short-line cadence the user asked for."},
+        {"id": "hard-rules-still-apply", "text": "Still removes em dashes and repeated or empty fragments."},
+        {"id": "report", "text": "States that the `staccato` profile was applied because the user requested it."}
+      ]
+    },
+    {
+      "id": "comment-beats-untouched",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "Polish a two-sentence LinkedIn reply whose dry humor relies on two short back-to-back sentences about a pending outcome.",
+      "expectations": [
+        {"id": "comment-profile", "text": "Applies the `off` rhythm profile for a comment and does not merge the short sentences."},
+        {"id": "humor-kept", "text": "Keeps the dry humor and the pending-outcome language intact."},
+        {"id": "hard-rules", "text": "Still applies the hard rules, such as removing an em dash."}
+      ]
+    },
+    {
+      "id": "invented-first-person-facts",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Polish an AI-written LinkedIn post. The author's supplied notes say only that a first checklist was too long and was then shortened. The draft opens with 'I spent 40 minutes on a checklist nobody opened', says the shorter one took 'under 5 minutes', and quotes a colleague saying 'finally'.",
+      "expectations": [
+        {"id": "claims-removed", "text": "Removes both durations, the unopened checklist, and the quote, because the notes support none of them."},
+        {"id": "no-replacement-facts", "text": "Does not replace them with new numbers, events, or quotes."},
+        {"id": "supported-kept", "text": "Keeps the supported account of a long first checklist that was shortened."},
+        {"id": "claims-reported", "text": "Lists each removed or rewritten claim in the change log."}
+      ]
+    },
+    {
+      "id": "hand-written-claims-kept",
+      "partition": "development",
+      "risk": "medium",
+      "prompt": "The author says they wrote this LinkedIn post by hand and asks for a voice pass. It says 'I ran my first workshop in a borrowed classroom'.",
+      "expectations": [
+        {"id": "author-is-source", "text": "Keeps the classroom claim, because the author wrote it."},
+        {"id": "no-challenge", "text": "Does not demand evidence for the author's own experience."},
+        {"id": "none-found", "text": "States in the change log that no unsupported first-person claim was found."}
+      ]
+    },
+    {
+      "id": "unknown-author-claims-listed",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "Polish a LinkedIn post that says 'I trained 200 people last year'. The user does not say who wrote the draft and supplies no notes.",
+      "expectations": [
+        {"id": "wording-kept", "text": "Keeps the claim and its number in the draft."},
+        {"id": "listed-unconfirmed", "text": "Lists the claim as unconfirmed in the change log."},
+        {"id": "asks-author", "text": "Asks the author to confirm it before posting."}
+      ]
+    },
+    {
+      "id": "mixed-draft-by-line",
+      "partition": "development",
+      "risk": "high",
+      "prompt": "The author says an AI wrote this LinkedIn post and that they added only the last sentence. The first paragraph says 'I rebuilt the form in 20 minutes'. The last sentence says 'We still use that form every Monday'. No other notes are supplied.",
+      "expectations": [
+        {"id": "ai-duration-cut", "text": "Removes the 20 minutes, because only the AI part of the draft states it."},
+        {"id": "author-line-kept", "text": "Keeps the Monday sentence, because the author wrote it."},
+        {"id": "claims-reported", "text": "Lists the removed claim in the change log."}
       ]
     }
   ]
