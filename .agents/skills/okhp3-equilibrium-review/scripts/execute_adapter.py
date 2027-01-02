@@ -1,32 +1,24 @@
-import asyncio
 import subprocess
+from tempfile import TemporaryFile
 
-CLEANUP_SECONDS = 1
 
-
-async def _execute(argv, timeout_seconds):
-    process = await asyncio.create_subprocess_exec(
-        *argv,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-    )
-    try:
-        stdout, stderr = await asyncio.wait_for(process.communicate(), timeout_seconds)
-    except asyncio.TimeoutError as error:
-        process.kill()
-        # A child of the adapter can hold the pipes open, so don't wait for them to close.
-        try:
-            await asyncio.wait_for(process.communicate(), CLEANUP_SECONDS)
-        except asyncio.TimeoutError:
-            pass
-        raise subprocess.TimeoutExpired(argv, timeout_seconds) from error
-    return subprocess.CompletedProcess(
-        argv,
-        process.returncode,
-        stdout.decode("utf-8", errors="replace"),
-        stderr.decode("utf-8", errors="replace"),
-    )
+def _read_capture(stream):
+    size = stream.tell()
+    stream.seek(0)
+    return stream.read(size).decode("utf-8", errors="replace")
 
 
 def execute_adapter(argv, timeout_seconds):
-    return asyncio.run(_execute(argv, timeout_seconds))
+    # Inherited output handles can stay open after the reviewer is stopped.
+    with TemporaryFile() as stdout, TemporaryFile() as stderr:
+        try:
+            completed = subprocess.run(
+                argv, stdout=stdout, stderr=stderr, timeout=timeout_seconds
+            )
+        except subprocess.TimeoutExpired as error:
+            error.output = _read_capture(stdout)
+            error.stderr = _read_capture(stderr)
+            raise
+        return subprocess.CompletedProcess(
+            completed.args, completed.returncode, _read_capture(stdout), _read_capture(stderr)
+        )
