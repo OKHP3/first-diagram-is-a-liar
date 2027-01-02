@@ -38,13 +38,24 @@ December 25, 2026, it has two faults that the source hides:
 The repair moves one line below the phases and renumbers the arrow styles. No
 node, label, or arrow was added or removed.
 
+Both faults, and the repair, give the same result in Mermaid 13.0.0, checked on
+January 2, 2027. A parser update doesn't fix either one, because the source is
+valid. Somebody has to look at the picture.
+
+Draft 2 has the second fault too. Four of its seven styled arrows are the wrong
+ones. It's kept as written.
+
+One limit of the repair: in the default theme, the plain arrows inside the dark
+phase boxes are hard to see. Mermaid's dark theme shows them.
+
 ## Provenance
 
 - Draft 3 is the original file, copied byte for byte.
 - Draft 2 was recovered from the thread's record of the file being written. Its
   2,953 bytes match the size logged at the time.
-- Draft 1 was recovered the same way. No size was logged, so its match is not
-  independently confirmed.
+- Draft 1 was recovered the same way. Its 1,081 bytes are identical to the file
+  content in the thread's record of the write, rechecked on January 2, 2027. The
+  thread logged no separate size for it, so there is no second source.
 - An earlier wording of draft 2 was replaced within the thread and isn't kept
   here.
 - The diagram labels are the model's wording. They aren't edited.
