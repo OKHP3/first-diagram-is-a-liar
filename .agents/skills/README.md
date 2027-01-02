@@ -18,7 +18,7 @@
 | [okhp3-custom-gpt-readiness](okhp3-custom-gpt-readiness/SKILL.md) | Assess an incomplete or newly proposed Custom GPT concept for build readiness. Use when a user ha... | 1.2.0 | universal |
 | [okhp3-discord-comment](okhp3-discord-comment/SKILL.md) | Draft a Discord reply to a supplied message, thread, or forum conversation. Use when the user wan... | 1.2.0 | social-posting |
 | [okhp3-discord-post](okhp3-discord-post/SKILL.md) | Draft a new Discord message, forum post, or thread opener for a named server destination. Use whe... | 1.2.0 | social-posting |
-| [okhp3-equilibrium-review](okhp3-equilibrium-review/SKILL.md) | Review a document, report, spreadsheet, hypothesis, decision memo, or Agent Skill with independen... | 1.0.1 | evaluation-and-governance |
+| [okhp3-equilibrium-review](okhp3-equilibrium-review/SKILL.md) | Review a document, report, spreadsheet, hypothesis, decision memo, or Agent Skill with independen... | 1.0.2 | evaluation-and-governance |
 | [okhp3-evidence-standard](okhp3-evidence-standard/SKILL.md) | Classify consequential claims as confirmed, inferred, proposal, or unknown and keep those tiers v... | 0.2.0 | knowledge-operations |
 | [okhp3-facebook-comment](okhp3-facebook-comment/SKILL.md) | Draft a Facebook comment or reply to a supplied post and conversation. Use when the user wants to... | 1.2.0 | social-posting |
 | [okhp3-facebook-post](okhp3-facebook-post/SKILL.md) | Draft a Facebook post for a named profile, Page, group, or event surface. Use when the user asks ... | 1.2.0 | social-posting |
@@ -62,7 +62,7 @@
 | [okhp3-replit-repl-janitor](okhp3-replit-repl-janitor/SKILL.md) | OverKill Hill P³ one-Repl repository cleanup workflow for safely auditing and tidying a single Re... | 1.0.1 | developer-tooling |
 | [okhp3-replit-task-executor](okhp3-replit-task-executor/SKILL.md) | Execute Replit-planned tasks with an external coding agent while Replit remains project manager a... | 1.2.0 | developer-tooling |
 | [okhp3-repository-janitor](okhp3-repository-janitor/SKILL.md) | Reconcile a collection of local Git repositories with their GitHub origins, inspect all local var... | 0.1.0 | universal |
-| [okhp3-repository-organizer](okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.1 | universal |
+| [okhp3-repository-organizer](okhp3-repository-organizer/SKILL.md) | OverKill Hill P³ repository organizer for content-first Git repositories. Use when a local Git re... | 1.2.2 | universal |
 | [okhp3-session-handoff](okhp3-session-handoff/SKILL.md) | Create a durable session handoff or exact-thread closeout receipt. Use when work pauses, crosses ... | 0.3.0 | context-extraction |
 | [okhp3-skill-cataloger](okhp3-skill-cataloger/SKILL.md) | OverKill Hill P³ skill cataloger. Inventory and validate repository-local Agent Skills, then safe... | 1.9.0 | universal |
 | [okhp3-skill-discovery](okhp3-skill-discovery/SKILL.md) | Find, verify, compare, and route to project-local, installed, runtime, or plugin-provided agent s... | 0.1.0 | universal |
