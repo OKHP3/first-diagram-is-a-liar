@@ -23,3 +23,6 @@ docs/final-publication/** -text
 *.zip binary
 *.woff binary
 *.woff2 binary
+
+# GitHub's Languages bar: leave out the installed agent skills.
+.agents/** linguist-vendored
